@@ -78,7 +78,7 @@ export default function Footer5() {
                                         +212 - 555-7398
                                     </Link>
                                 </h6>
-                                <span className="at-footer-copyright neutral-900 opacity-100">Klarus AI © 2026</span>
+                                <span className="at-footer-copyright neutral-900 opacity-100">Shayan © 2026</span>
                             </div>
                         </div>
                         <div className="col-xxl-3 col-md-6">
@@ -132,15 +132,7 @@ export default function Footer5() {
                         <div className="row">
                             <div className="col-12">
                                 <h1 className="d-flex align-items-end justify-content-center lh-1 fz-200 mb-0 text-nowrap">
-                                    I&apos;m{" "}
-                                    <img
-                                        src="/assets/imgs/pages/img-116.webp"
-                                        alt="Klarus AI"
-                                        width={205}
-                                        height={315}
-                                        className="d-none d-md-block"
-                                        style={{ width: "auto", height: "auto" }} loading="lazy" />{" "}
-                                    Klarus AI <sup className="fz-80 fw-400">®</sup>
+                                    Shayan
                                 </h1>
                             </div>
                             <div className="col-12">

@@ -63,8 +63,10 @@ import NotFoundPage from "@/pages/NotFoundPage";
 export default function App() {
   return (
     <Routes>
+      <Route element={<MainLayout headerStyle={5} footerStyle={5} />}>
+        <Route path="/" element={<Home5Page />} />
+      </Route>
       <Route element={<MainLayout headerStyle={1} footerStyle={1} />}>
-        <Route path="/" element={<Home16Page />} />
         <Route path="/index-dark" element={<Home16Page />} />
       </Route>
       <Route element={<MainLayout headerStyle={1} footerStyle={1} noFooter />}>
