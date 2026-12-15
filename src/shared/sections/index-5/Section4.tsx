@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import RevealText from "@/shared/effects/RevealText";
 import PortfolioCard4 from "@/shared/cards/PortfolioCard4";
 
@@ -22,6 +21,8 @@ const ARROW_CIRCLE_SVG = (
     </svg>
 );
 
+const GITHUB_URL = "https://github.com/Shayan03447";
+
 const CARDS = [
     {
         img: "/assets/imgs/pages/img-107.webp",
@@ -33,7 +34,7 @@ const CARDS = [
         tags: ["RAG", "LangGraph", "Instagram + Facebook", "Python"],
         title: "AI Support Agent for Social DMs",
         linkText: "SEE HOW IT WORKS",
-        href: "/portfolio-details-1",
+        href: "https://github.com/Shayan03447/Customer-Support-Agent",
     },
     {
         img: "/assets/imgs/pages/img-108.webp",
@@ -45,7 +46,7 @@ const CARDS = [
         tags: ["Web Scraping", "Website + SEO Audit", "LangChain", "Python"],
         title: "AI Sales Lead Agent",
         linkText: "SEE HOW IT WORKS",
-        href: "/portfolio-details-1",
+        href: "https://github.com/Shayan03447/AI-powered-Sales-Agent",
     },
     {
         img: "/assets/imgs/pages/img-109.webp",
@@ -57,7 +58,7 @@ const CARDS = [
         tags: ["n8n", "LLM APIs", "Email", "Automation"],
         title: "Email Outreach System",
         linkText: "SEE HOW IT WORKS",
-        href: "/portfolio-details-1",
+        href: "https://github.com/Shayan03447/Cold-email-outreach-system",
     },
     {
         img: "/assets/imgs/pages/img-110.webp",
@@ -69,7 +70,7 @@ const CARDS = [
         tags: ["RAG PIPELINE", "VECTOR DATABASE", "MLOPS", "MONITORING"],
         title: "RAG + MLOps Pipeline",
         linkText: "SEE HOW IT WORKS",
-        href: "/portfolio-details-1",
+        href: "https://github.com/Shayan03447/Terrorism-Research-Rag",
     },
 ];
 
@@ -110,15 +111,15 @@ export default function Section4() {
                                     data-fade-from="bottom"
                                     data-ease="bounce"
                                 >
-                                    <Link className="at-btn-circle" to="/portfolio-5">
+                                    <a className="at-btn-circle" href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
                                         {ARROW_CIRCLE_SVG}
-                                    </Link>
-                                    <Link className="at-btn z-index-1" to="/portfolio-5">
+                                    </a>
+                                    <a className="at-btn z-index-1" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
                                         Explore GitHub Repos
-                                    </Link>
-                                    <Link className="at-btn-circle" to="/portfolio-5">
+                                    </a>
+                                    <a className="at-btn-circle" href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
                                         {ARROW_CIRCLE_SVG}
-                                    </Link>
+                                    </a>
                                 </div>
                             </div>
                         </div>

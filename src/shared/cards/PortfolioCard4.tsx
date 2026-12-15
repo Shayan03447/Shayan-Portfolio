@@ -7,6 +7,22 @@ const PLUS_ICON = (
     </svg>
 );
 
+/** Internal routes use the router; full URLs (e.g. GitHub) open in a new tab. */
+function CardLink({ href, className, children }: { href: string; className?: string; children: React.ReactNode }) {
+    if (/^https?:\/\//.test(href)) {
+        return (
+            <a href={href} className={className} target="_blank" rel="noopener noreferrer">
+                {children}
+            </a>
+        );
+    }
+    return (
+        <Link to={href} className={className}>
+            {children}
+        </Link>
+    );
+}
+
 export type PortfolioCard4Props = {
     classList?: string;
     img: string;
@@ -40,9 +56,9 @@ export default function PortfolioCard4({
         >
             <div className="card_case__studies-card card_case__studies-card--overlay bg-neutral-100">
                 <div className="card_case__studies-visual anim-zoomin">
-                    <Link to={href}>
+                    <CardLink href={href}>
                         <img src={img} alt={alt} width={600} height={400} loading="lazy" />
-                    </Link>
+                    </CardLink>
                     <div className="card_case__studies-metric-overlay">
                         <h4 className="card_case__studies-metric-value">
                             <OdometerCounter
@@ -55,20 +71,20 @@ export default function PortfolioCard4({
                     </div>
                     <div className="card_case__studies-tags-overlay">
                         {tags.map((tag, j) => (
-                            <Link key={j} to="#" className="card_case__studies-tag">
+                            <CardLink key={j} href={/^https?:\/\//.test(href) ? href : "#"} className="card_case__studies-tag">
                                 {tag}
-                            </Link>
+                            </CardLink>
                         ))}
                     </div>
                 </div>
                 <div className="card_case__studies-footer mt-10 bg-neutral-0">
                     <h5 className="card_case__studies-footer-title neutral-900">
-                        <Link to={href}>{title}</Link>
+                        <CardLink href={href}>{title}</CardLink>
                     </h5>
-                    <Link to={href} className="card_case__studies-link neutral-900">
+                    <CardLink href={href} className="card_case__studies-link neutral-900">
                         <span className="neutral-900"> {linkText}</span>
                         {PLUS_ICON}
-                    </Link>
+                    </CardLink>
                 </div>
             </div>
         </div>
