@@ -26,18 +26,19 @@ const BLOG_POSTS = [
     {
         img: "/assets/imgs/pages/img-114.webp",
         title:
-            "Beyond the Accuracy Score: Why Scalability is the True Metric of Production AI",
-        author: "Olivia",
-        authorHref: "/team-details",
-        date: "July 3, 2026",
+            "Why Most RAG Chatbots Give Wrong Answers (and How to Fix It)",
+        author: "Shayan",
+        authorHref: "/",
+        // Add a publish date here (e.g. "July 3, 2026"); left empty it is hidden.
+        date: "",
     },
     {
         img: "/assets/imgs/pages/img-115.webp",
         title:
-            "Optimizing Real-Time Detection: Strategies for Reducing Latency in Edge Computing",
-        author: "Lucas",
-        authorHref: "/team-details",
-        date: "July 17, 2026",
+            "n8n or Custom Python: Which One for Your AI Automation?",
+        author: "Shayan",
+        authorHref: "/",
+        date: "",
     },
 ];
 
@@ -62,7 +63,7 @@ export default function Section8() {
                         <div className="col-lg-6 mt-0">
                             <h3 className="alt-section-title lh-1 neutral-900 fw-700 mb-30 reveal-text mb-0">
                                 <RevealText>
-                                    Latest news <br /> from my blog.
+                                    Notes from <br /> my builds.
                                 </RevealText>
                             </h3>
                         </div>
@@ -102,14 +103,14 @@ export default function Section8() {
                                     <span className="alt-portfolio-btn start-0 end-0 mx-4">
                                         <span className="content">
                                             <span className="bg-transparent text-uppercase border px-3 py-1 rounded-pill text-white fz-font-label">
-                                                ui design
+                                                RAG
                                             </span>
-                                            <h4 className="fw-600 text-white mb-0 mt-20">
-                                                Lessons Learned from Large-Scale LLM
-                                            </h4>
+                                            <h5 className="fw-600 text-white mb-0 mt-20">
+                                                What I Learned Building a RAG Support Agent for Instagram DMs
+                                            </h5>
                                             <p className="text-white fz-font-lg mb-0 mt-10 text-truncate-3 des">
-                                                Moving a Large Language Model from a local notebook to a global production
-                                                environment reveals challenges that benchmarks don&apos;t show.
+                                                A chatbot that works in a demo is easy. One that answers real customers
+                                                correctly is harder. Here is what broke and how I fixed it.
                                             </p>
                                         </span>
                                     </span>
@@ -144,7 +145,9 @@ export default function Section8() {
                                             <Link to={post.authorHref} className="blog-card__author">
                                                 {post.author}
                                             </Link>
-                                            <span className="blog-card__meta-text"> – {post.date}</span>
+                                            {post.date ? (
+                                                <span className="blog-card__meta-text"> – {post.date}</span>
+                                            ) : null}
                                         </p>
                                     </div>
                                 </div>

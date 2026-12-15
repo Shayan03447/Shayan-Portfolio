@@ -25,56 +25,60 @@ const ARROW_CIRCLE_SVG = (
 const CARDS = [
     {
         img: "/assets/imgs/pages/img-107.webp",
-        alt: "Smart Automation",
-        metricPrefix: "+",
-        metricValue: 30,
-        metricLabel: "Operational Speed",
-        tags: ["AI Models", "Deployment", "Scalability", "Engineering"],
-        title: "Smart Automation",
-        linkText: "VIEW ARCHITECTURE",
+        alt: "AI Support Agent for Social DMs",
+        metricPrefix: "",
+        metricValue: 1,
+        metricSuffix: "",
+        metricLabel: "Customer Support",
+        tags: ["RAG", "LangGraph", "Instagram + Facebook", "Python"],
+        title: "AI Support Agent for Social DMs",
+        linkText: "SEE HOW IT WORKS",
         href: "/portfolio-details-1",
     },
     {
         img: "/assets/imgs/pages/img-108.webp",
-        alt: "Data Intelligence",
-        metricPrefix: "-",
-        metricValue: 20,
-        metricLabel: "Planning Risk",
-        tags: ["Decision Systems", "Analytics", "Systems", "Engineering"],
-        title: "Data Intelligence",
-        linkText: "VIEW SYSTEM DESIGN",
+        alt: "AI Sales Lead Agent",
+        metricPrefix: "",
+        metricValue: 2,
+        metricSuffix: "",
+        metricLabel: "Lead Generation",
+        tags: ["Web Scraping", "Website + SEO Audit", "LangChain", "Python"],
+        title: "AI Sales Lead Agent",
+        linkText: "SEE HOW IT WORKS",
         href: "/portfolio-details-1",
     },
     {
         img: "/assets/imgs/pages/img-109.webp",
-        alt: "Smart Automation",
-        metricPrefix: "+",
-        metricValue: 30,
-        metricLabel: "Operational Speed",
-        tags: ["AI Models", "Deployment", "Scalability", "Engineering"],
-        title: "Smart Automation",
-        linkText: "VIEW CASE STUDY",
+        alt: "Email Outreach System",
+        metricPrefix: "",
+        metricValue: 3,
+        metricSuffix: "",
+        metricLabel: "Sales Outreach",
+        tags: ["n8n", "LLM APIs", "Email", "Automation"],
+        title: "Email Outreach System",
+        linkText: "SEE HOW IT WORKS",
         href: "/portfolio-details-1",
     },
     {
         img: "/assets/imgs/pages/img-110.webp",
-        alt: "Distributed ML Pipeline",
-        metricPrefix: "-",
-        metricValue: 20,
-        metricLabel: "Planning Risk",
-        tags: ["SCALABLE ARCHITECTURE", "CLOUD-NATIVE", "KUBERNETES", "AUTO-SCALING"],
-        title: "Distributed ML Pipeline",
-        linkText: "VIEW INFRASTRUCTURE",
+        alt: "RAG + MLOps Pipeline",
+        metricPrefix: "",
+        metricValue: 4,
+        metricSuffix: "",
+        metricLabel: "Knowledge Search",
+        tags: ["RAG PIPELINE", "VECTOR DATABASE", "MLOPS", "MONITORING"],
+        title: "RAG + MLOps Pipeline",
+        linkText: "SEE HOW IT WORKS",
         href: "/portfolio-details-1",
     },
 ];
 
 const FOOTER_TAGS = [
-    "[ Conversion-focused ]",
-    "[ Data-driven ]",
-    "[ Built for scale ]",
-    "[ User-centric ]",
-    "[Future-proof]",
+    "[ AI-powered ]",
+    "[ Business-focused ]",
+    "[ Build for growth ]",
+    "[ Client-centric ]",
+    "[ Future-ready ]",
 ];
 
 export default function Section4() {
@@ -87,8 +91,8 @@ export default function Section4() {
                             <div className="col-lg-7">
                                 <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
                                     <span className="text-uppercase">
-                                        <span className="text-1">DEPLOYED SYSTEMS</span>
-                                        <span className="text-2">DEPLOYED SYSTEMS</span>
+                                        <span className="text-1">REAL PROJECTS</span>
+                                        <span className="text-2">REAL PROJECTS</span>
                                     </span>
                                     <i>
                                         {ARROW_SVG}
@@ -110,7 +114,7 @@ export default function Section4() {
                                         {ARROW_CIRCLE_SVG}
                                     </Link>
                                     <Link className="at-btn z-index-1" to="/portfolio-5">
-                                        Explore Github Repos
+                                        Explore GitHub Repos
                                     </Link>
                                     <Link className="at-btn-circle" to="/portfolio-5">
                                         {ARROW_CIRCLE_SVG}

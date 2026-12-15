@@ -46,11 +46,11 @@ export default function Section3() {
                     <div className="row g-4">
                         <div className="col-xxl-4 col-lg-8 col-12">
                             <h6 className="fz-font-md text-uppercase neutral-500 fw-600 mb-30">
-                                Trusted by 100+ businesses
+                                For small businesses, startups and agencies
                             </h6>
                             <h5 className="fw-600 reveal-text pe-xxl-5">
                                 <RevealText>
-                                    Klarus AI builds scalable AI systems                                    research-driven precision.
+                                    AI systems built around how your business already works, not the other way around.
                                 </RevealText>
                             </h5>
                         </div>
@@ -98,8 +98,8 @@ export default function Section3() {
                                                     className="at-btn common-black bg-transparent mb-10 rounded-0 p-0"
                                                 >
                                                     <span className="text-uppercase">
-                                                        <span className="text-1">Customer reviews</span>
-                                                        <span className="text-2">Customer reviews</span>
+                                                        <span className="text-1">How I work</span>
+                                                        <span className="text-2">How I work</span>
                                                     </span>
                                                     <i>
                                                         {ARROW_SVG}

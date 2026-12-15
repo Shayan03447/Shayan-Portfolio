@@ -1,6 +1,7 @@
 import { Link, NavLink } from "react-router-dom";
 
 const NAV_LINKS = [
+    { to: "/", label: "Home" },
     { to: "/portfolio-3", label: "Portfolio" },
     { to: "/contact-2", label: "Contact" },
 ];
@@ -26,6 +27,7 @@ export default function Header5() {
                                             <li key={item.label}>
                                                 <NavLink
                                                     to={item.to}
+                                                    end
                                                     className={({ isActive }) =>
                                                         `px-3 px-md-4${isActive ? " active" : ""}`
                                                     }

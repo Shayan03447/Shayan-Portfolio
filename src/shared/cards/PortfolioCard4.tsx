@@ -15,6 +15,7 @@ export type PortfolioCard4Props = {
     metricPrefix: string;
     metricValue: number;
     metricLabel: string;
+    metricSuffix?: string;
     tags: string[];
     title: string;
     linkText: string;
@@ -28,6 +29,7 @@ export default function PortfolioCard4({
     metricPrefix,
     metricValue,
     metricLabel,
+    metricSuffix = "%",
     tags,
     title,
     linkText,
@@ -46,7 +48,7 @@ export default function PortfolioCard4({
                             <OdometerCounter
                                 count={metricValue}
                                 prefix={metricPrefix}
-                                suffix="%"
+                                suffix={metricSuffix}
                             />
                         </h4>
                         <span className="card_case__studies-metric-label">{metricLabel}</span>

@@ -52,12 +52,8 @@ export default function Section1() {
                     <div className="container">
                         <div className="row align-items-center">
                             <div className="col-lg-3 mx-lg-auto col-md-6 pb-100 z-index-2">
-                                <span className="category-tag mb-20">
-                                    <span className="dot" />
-                                    Available for freelance work
-                                </span>
                                 <p className="fz-18 neutral-900 fw-600 mb-40">
-                                    I develop AI Automations <br /> and build intelligent systems that scale
+                                    You bring the idea. I build the whole AI product, from data to dashboard to deployment, and keep it running after launch.
                                 </p>
                                 <img
                                     src="/assets/imgs/pages/img-102.webp"
@@ -81,17 +77,16 @@ export default function Section1() {
                                         height={860}
                                         className="d-none d-lg-block" loading="lazy" />
                                     <div className="p-absolute bottom-0 start-50 translate-middle-x z-n1 d-lg-none d-xxl-block">
-                                        <h1 className="fz-290 fw-600 text-nowrap lh-1">Klarus AI Nova</h1>
+                                        <h1 className="fz-290 fw-600 text-nowrap lh-1">Shayan</h1>
                                     </div>
                                 </div>
                             </div>
 
                             <div className="col-lg-3 col-md-6 mx-lg-auto z-index-2">
                                 <div className="icon mb-30">{DIAMOND_ICON}</div>
-                                <h4>I&apos;m Klarus AI Nova</h4>
+                                <h4>I&apos;m Shayan</h4>
                                 <p className="fz-lg neutral-900 fw-600">
-                                    I design and build AI automations, MVPs, and scalable AI architectures that help businesses turn ideas into real-world products and intelligent workflows.
-
+                                    A full-stack AI engineer who came up through machine learning and MLOps. I build AI agents, automate workflows, develop software, RAG assistants and launch practical products for businesses.
                                 </p>
                                 <div
                                     className="at-btn-group at-btn-group-transparent at_fade_anim"
@@ -103,7 +98,7 @@ export default function Section1() {
                                         {ARROW_CIRCLE_SVG}
                                     </Link>
                                     <Link className="at-btn z-index-1" to="/portfolio-5">
-                                        View All Projects
+                                        View latest Projects
                                     </Link>
                                     <Link className="at-btn-circle" to="/portfolio-5">
                                         {ARROW_CIRCLE_SVG}

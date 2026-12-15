@@ -29,34 +29,28 @@ const PLUS_ICON = (
 
 const JOURNEY_ITEMS = [
     {
-        date: "Jan 2022 – Present",
-        title: "Senior AI Engineer",
-        company: "[Neural Dynamics]",
-        desc: "Architecting distributed training systems and leading the deployment of production-grade LLM pipelines.",
+        date: "May 2026 – Present",
+        title: "AI Automation Engineer",
+        company: "[Atrium Solution]",
+        desc: "Audited business departments and built AI systems for them: a RAG support agent that answers Instagram and Facebook messages, an AI sales agent that collects leads and audits websites and SEO, and an email outreach system.",
     },
     {
-        date: "June 2019 – Dec 2021",
-        title: "ML Infrastructure Engineer",
-        company: "[DataScale Labs]",
-        desc: "Optimized large-scale data ingestion and automated MLOps workflows for high-frequency trading models.",
+        date: "October 2025 – September 2026",
+        title: "Associate AI Engineer",
+        company: "[AirBridge Devs]",
+        desc: "Designing and shipping AI agents for brand-influencer matching, content generation and financial data labeling using LangGraph, CrewAI and Google ADK.",
     },
     {
-        date: "Jan 2017 – May 2019",
-        title: "Computer Vision Researcher",
-        company: "[Visionary Tech]",
-        desc: "Developed state-of-the-art object detection algorithms for autonomous drone navigation and edge computing.",
+        date: "June 2025 – September 2025",
+        title: "Generative AI Intern",
+        company: "[CodeAlpha]",
+        desc: "Engineered an end-to-end RAG pipeline for document Q&A (LangChain, Hugging Face), with a Streamlit upload interface and Docker deployment.",
     },
     {
-        date: "Jan 2015 – Dec 2016",
-        title: "Junior Data Scientist",
-        company: "[Insight Corp]",
-        desc: "Built predictive analytics dashboards and performed feature engineering on multi-terabyte datasets.",
-    },
-    {
-        date: "June 2012 – Dec 2014",
-        title: "Data Analyst Intern",
-        company: "[Quantum Analytics]",
-        desc: "Assisted in statistical modeling and data cleaning for large-scale consumer behavior studies.",
+        date: "March 2025 – June 2025",
+        title: "Machine Learning Intern",
+        company: "[Arch Technologies]",
+        desc: "Built reproducible ML pipelines with DVC, AWS S3 and GitHub Actions CI/CD, with versioned data and tracked experiments for classification and regression models.",
     },
 ];
 
@@ -95,7 +89,7 @@ export default function Section6() {
                                 {ARROW_CIRCLE_SVG}
                             </Link>
                             <Link className="at-btn z-index-1 bg-neutral-700" to="/contact-1">
-                                Book A Call Now
+                                Book a Free Call
                             </Link>
                             <Link className="at-btn-circle bg-neutral-700" to="/contact-1">
                                 {ARROW_CIRCLE_SVG}
@@ -119,13 +113,13 @@ export default function Section6() {
                                 <div className="alt-portfolio-btn">
                                     <div className="content">
                                         <span className="bg-transparent text-uppercase border px-3 py-1 rounded-pill text-white fz-font-label">
-                                            ui design
+                                            full product builds
                                         </span>
                                         <h2 className="fw-400 fz-font-3xl text-white mb-0 mt-20">
-                                            UI/UX & product design for digital platforms
+                                            From idea to a working AI product
                                         </h2>
                                         <p className="text-white fz-font-md mb-0 mt-10 text-truncate-2 des">
-                                            We always provide people a complete solution upon focused of any business
+                                            I handle the full build: data, AI logic, the screen your users click, deployment, and support after launch.
                                         </p>
                                     </div>
                                 </div>
@@ -133,7 +127,7 @@ export default function Section6() {
                             <div className="alt-portfolio-content d-flex justify-content-between align-items-center bg-neutral-700">
                                 <h5 className="alt-portfolio-title mb-0">
                                     <Link to="#" className="common-underline text-white">
-                                        Klarus AI Nova
+                                        Shayan
                                     </Link>
                                 </h5>
                                 <span className="alt-portfolio-plus text-white">{PLUS_ICON}</span>

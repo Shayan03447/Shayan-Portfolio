@@ -5,23 +5,15 @@ const QUICK_LINKS_1 = [
     { label: "Home", href: "/" },
     { label: "About", href: "/about-1" },
     { label: "Works", href: "/portfolio-1" },
-    { label: "Blog", href: "/archive-1" },
     { label: "Contact", href: "/contact-1" },
 ];
 
-const QUICK_LINKS_2 = [
-    { label: "Shop", href: "/product-archive" },
-    { label: "Pricing", href: "/pricing" },
-    { label: "Cart", href: "/product-cart" },
-    { label: "Checkout", href: "/product-checkout" },
-];
-
 const TAGS = [
-    "[ Conversion-focused ]",
-    "[ Data-driven ]",
-    "[ Built for scale ]",
-    "[ User-centric ]",
-    "[Future-proof]",
+    "[ Clear scope ]",
+    "[ Data-Driven ]",
+    "[ Honest updates ]",
+    "[ Built to last ]",
+    "[ Support after launch ]",
 ];
 
 const DECO_SVG_1 = (
@@ -74,23 +66,18 @@ export default function Footer5() {
                         <div className="col-12">
                             <div className="d-flex justify-content-between">
                                 <h6 className="fw-600">
-                                    <Link to="tel:+2125557398" className="text-decoration-none">
-                                        +212 - 555-7398
-                                    </Link>
+                                    <a href="tel:+923158727970" className="text-decoration-none">
+                                        +923158727970
+                                    </a>
                                 </h6>
                                 <span className="at-footer-copyright neutral-900 opacity-100">Shayan © 2026</span>
                             </div>
                         </div>
-                        <div className="col-xxl-3 col-md-6">
-                            <h4 className="mb-0 fw-medium text-decoration-underline">
-                                <a href="mailto:info@klarus.io">info@klarus.io</a>
-                            </h4>
-                        </div>
                         <div className="col-xxl-3 col-lg-5 col-md-6">
                             <h6 className="fw-600">
-                                <Link to="#" className="text-decoration-none fz-font-lg fw-500">
-                                    205 North Michigan Avenue, Suite 810, Chicago, 60601, USA
-                                </Link>
+                                <span className="fz-font-lg fw-500">
+                                    Lahore, Pakistan. Remote worldwide.
+                                </span>
                             </h6>
                         </div>
                         <div className="col-xxl-3 col-lg-5 col-md-6 d-flex flex-column justify-content-between p-relative z-3">
@@ -106,17 +93,6 @@ export default function Footer5() {
                                         ))}
                                     </ul>
                                 </div>
-                                <div className="alt-footer-link-item col-6">
-                                    <ul>
-                                        {QUICK_LINKS_2.map((item) => (
-                                            <li key={item.label} className={item.label === "Checkout" ? "" : "mb-15"}>
-                                                <Link to={item.href} className="neutral-dark-900 invert-1">
-                                                    {item.label}
-                                                </Link>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
                             </div>
                         </div>
                         <div className="col-lg-1 col-md-6 offset-lg-1 align-self-end z-n1">
@@ -125,6 +101,11 @@ export default function Footer5() {
                                 {DECO_SVG_2}
                                 {DECO_SVG_3}
                             </div>
+                        </div>
+                        <div className="col-12 mt-3">
+                            <h4 className="mb-0 fw-medium text-decoration-underline text-break">
+                                <a href="mailto:shayanali03447@gmail.com">shayanali03447@gmail.com</a>
+                            </h4>
                         </div>
                     </div>
 

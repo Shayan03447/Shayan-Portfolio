@@ -40,20 +40,20 @@ const QUOTE_ICON_SVG = (
 );
 
 const HERO_LIST_ITEMS = [
-    "AI Automation Systems",
-    "n8n Workflow Engineering",
-    "Custom AI Agents",
-    "MVP & Product Development",
-    "System Integrations",
-    "Operations Automation",
+    "AI agents for sales, support and operations",
+    "AI agent architecture & development",
+    "Retrieval-augmented generation system",
+    "Tool calling & workflow orchestration",
+    "Knowledge bases & integration",
+    "Testing, deployment & monitoring",
 ];
 
 const SKILLS_LIST_ITEMS = [
-    "n8n, Make.com, Zapier",
-    "React, Next.js, Node.js",
-    "OpenAI APIs, Claude, LangChain",
-    "Supabase, PostgreSQL, Firebase",
-    "AWS, Docker, REST APIs",
+    "LangChain Ecosystem, n8n, Arize.AI, RAG",
+    "Next.js, Node.js, Streamlit, chat widgets",
+    "Python, JavaScript, FastAPI, REST API",
+    "PostgreSQL, MongoDB, vector databases",
+    "AWS, GCP, VPS deployment",
 ];
 const AVATAR_IMGS = [
     "/assets/imgs/template/avatar/avatar-10.webp",
@@ -64,11 +64,11 @@ const AVATAR_IMGS = [
 ];
 
 const FOOTER_TAGS = [
-    "[ Conversion-focused ]",
-    "[ Data-driven ]",
-    "[ Built for scale ]",
-    "[ User-centric ]",
-    "[Future-proof]",
+    "[ AI-powered ]",
+    "[ Business-focused ]",
+    "[ Build for growth ]",
+    "[ Client-centric ]",
+    "[ Future-ready ]",
 ];
 
 export default function Section2() {
@@ -81,8 +81,8 @@ export default function Section2() {
                             <div className="col-xxl-1 col-lg-2">
                                 <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
                                     <span className="text-uppercase">
-                                        <span className="text-1">why klarus ai</span>
-                                        <span className="text-2">why klarus ai</span>
+                                        <span className="text-1">why work with me</span>
+                                        <span className="text-2">why work with me</span>
                                     </span>
                                     <i>
                                         {ARROW_SVG}
@@ -93,8 +93,8 @@ export default function Section2() {
                             <div className="col-xxl-9 col-lg-10">
                                 <h3 className="reveal-text lh-1">
                                     <RevealText>
-                                        I bridge the gap between complex data and intelligent action through robust,
-                                        scalable, and production-ready AI.
+                                        &quot;Real projects. Real outcomes. Explore AI products helping businesses work
+                                        smarter and grow together.&quot;
                                     </RevealText>
                                 </h3>
                             </div>
@@ -115,13 +115,13 @@ export default function Section2() {
                                         <div className="sec-2-home-5__hero-overlay p-absolute top-0 left-0 w-100 h-100 d-flex flex-column justify-content-between p-4">
                                             <div className="d-flex justify-content-between align-items-start">
                                                 <h6 className="sec-2-home-5__hero-title text-white fw-bold mb-0">
-                                                    Intelligent Systems <br /> for Modern Problems.
+                                                    AI that does real work <br /> in your business.
                                                 </h6>
                                                 <span className="text-white opacity-75 text-nowrap">© 2026</span>
                                             </div>
                                             <div className="d-flex justify-content-between align-items-end flex-wrap gap-2">
                                                 <span className="text-white fz-font-body">
-                                                    +5 Years <br /> of Experience
+                                                    2+ Years <br /> Of Building AI-Product
                                                 </span>
                                                 <Link
                                                     className="at-btn bg-neutral-0 changeless text-dark py-2 px-3 fz-font-body"
@@ -159,14 +159,14 @@ export default function Section2() {
                                             <div className="sec-2-home-5__avatar rounded-3 overflow-hidden flex-shrink-0">
                                                 <img
                                                     src="/assets/imgs/template/avatar/avatar-10.webp"
-                                                    alt="Jeff Nippard"
+                                                    alt="Muhammad Ali Raza"
                                                     width={56}
                                                     height={56}
                                                     className="img-cover" loading="lazy" />
                                             </div>
                                             <div>
-                                                <h6 className="fw-600 neutral-900 fz-font-md mb-0">Jeffena Nippard</h6>
-                                                <span className="neutral-500 small fz-font-label">CTO, NCP API</span>
+                                                <h6 className="fw-600 neutral-900 fz-font-md mb-0">Muhammad Ali Raza</h6>
+                                                <span className="neutral-500 small fz-font-label">CEO, AIRBRIDGE</span>
                                             </div>
                                         </div>
                                         <div className="sec-2-home-5__stars mb-3">
@@ -180,9 +180,8 @@ export default function Section2() {
                                             ))}
                                         </div>
                                         <blockquote className="neutral-900 fz-font-lg fw-500 mb-4">
-                                            &quot;Klarus has a rare ability to bridge the gap between theoretical mathematics
-                                            and production-grade code. He doesn&apos;t just build models; he builds engines
-                                            for real-world growth.&quot;
+                                            &quot;Shayan&apos;s framework for cutting the cost of AI applications was practical
+                                            and easy to follow. He&apos;s sharp, reliable and easy to work with.&quot;
                                         </blockquote>
                                         <div className="sec-2-home-5__avatars-row d-flex gap-2">
                                             {AVATAR_IMGS.map((src, i) => (
@@ -196,7 +195,7 @@ export default function Section2() {
                                                 </div>
                                             ))}
                                         </div>
-                                        <span className="neutral-500 small d-block mt-60 pb-145">[Since 2012]</span>
+                                        <span className="neutral-500 small d-block mt-60 pb-145">[Since 2023]</span>
                                         <div className="sec-2-home-5__product-img-wrap p-absolute bottom-0 end-0">
                                             <img
                                                 src="/assets/imgs/pages/img-104.webp"
@@ -217,9 +216,10 @@ export default function Section2() {
                                     <div className="sec-2-home-5__card sec-2-home-5__card--small rounded-4 bg-neutral-0 p-4 p-md-5 p-relative fix mb-20">
                                         <div className="pb-80 d-flex justify-content-between flex-md-row flex-column">
                                             <div>
-                                                <div className="sec-2-home-5__stat mb-2">200+</div>
+                                                <div className="sec-2-home-5__stat mb-2">5</div>
                                                 <p className="neutral-900 fw-semibold mb-4">
-                                                    Production-grade <br /> models deployed
+                                                    Build AI systems, intelligent agents, and software products that solve
+                                                    problems and improve customer experiences.
                                                 </p>
                                             </div>
                                             <ul className="sec-2-home-5__list sec-2-home-5__list--sm list-unstyled mb-0">
@@ -259,8 +259,8 @@ export default function Section2() {
                                             <div className="sec-2-home-5__card sec-2-home-5__card--small sec-2-home-5__card--quote bg-neutral-0 overflow-hidden h-100">
                                                 <div className="sec-2-home-5__quote-icon mb-20">{QUOTE_ICON_SVG}</div>
                                                 <blockquote className="neutral-900 fz-font-md fw-500 mb-0">
-                                                    &quot;High performance starts with clean data. I prioritize rigorous
-                                                    preprocessing and feature engineering to ensure model reliability.&quot;
+                                                    &quot;A model is only as good as the data behind it. That&apos;s why every
+                                                    project starts with your data, not the code.&quot;
                                                 </blockquote>
                                             </div>
                                         </div>

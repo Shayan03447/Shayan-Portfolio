@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import RevealText from "@/shared/effects/RevealText";
 
 // Home 5 Section 7 - Testimonials
@@ -33,17 +32,17 @@ type TestimonialItem = {
 
 const TESTIMONIALS: TestimonialItem[] = [
     {
-        name: "Marcus Thorne",
-        roleLine: "CTO\nNexusTech",
+        name: "Asad Ghalib",
+        roleLine: "CTO\nAtrium Solutions",
         avatar: "/assets/imgs/template/avatar/avatar-10.webp",
         quote:
-            '"Klarus AI doesn\'t just build models; he builds engines for growth. His ability to deploy complex architectures with 99.9% reliability is what sets his work apart."',
+            '"Shayan is the kind of engineer you can hand a business problem, not just a ticket. He built our support and sales agents end to end, made sound architecture choices, and kept them stable in daily production use."',
         headerFirst: true,
         orderClass: "order-1",
     },
     {
-        name: "Sarah Jenkins",
-        roleLine: "Lead Architect\nFlowData",
+        name: "Muhammad Ali Raza",
+        roleLine: "CEO\nAirBridge Devs",
         avatar: "/assets/imgs/template/avatar/avatar-12.webp",
         quote:
             '"From start to finish, the transition from raw data to a production-ready API was seamless. The efficiency gains in our pipeline exceeded all expectations."',
@@ -55,7 +54,7 @@ const TESTIMONIALS: TestimonialItem[] = [
         roleLine: "Head of AI\nSynthetix Systems",
         avatar: "/assets/imgs/template/avatar/avatar-16.webp",
         quote:
-            '"Klarus AI possesses a rare architectural intuition. He successfully optimized our legacy neural networks, reducing latency by 40% without compromising on model accuracy."',
+            '"If the pilot works, I build the full system, connect it to your tools, and keep it running and improving every month."',
         headerFirst: true,
         orderClass: "order-md-3 order-2",
     },
@@ -171,15 +170,14 @@ export default function Section7() {
                     <div className="col-xxl-5 col-md-8 ms-xxl-auto">
                         <div className="d-flex align-items-center gap-5 justify-content-xxl-end">
                             <h6 className="fw-600">
-                                245 Fifth Avenue, Suite 1800 <br />
-                                New York, NY 10016, USA
+                                Lahore, Pakistan.
                             </h6>
                             <div>
                                 <h6 className="fw-600">
-                                    <Link to="tel:+2125557398">+212-555-7398</Link>
+                                    <a href="tel:+923158727970">+923158727970</a>
                                 </h6>
                                 <h6 className="fw-600">
-                                    <Link to="mailto:info@klarus.io">info@klarus.io</Link>
+                                    <a href="mailto:shayanali03447@gmail.com">shayanali03447@gmail.com</a>
                                 </h6>
                             </div>
                         </div>
