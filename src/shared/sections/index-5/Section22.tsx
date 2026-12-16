@@ -66,14 +66,6 @@ const SKILLS_LIST_ITEMS = [
     { label: "Databases", tools: "PostgreSQL, MongoDB" },
     { label: "MLOps & deployment", tools: "Docker, GitHub Actions, DVC, Arize AI, AWS, GCP" },
 ];
-const AVATAR_IMGS = [
-    "/assets/imgs/template/avatar/avatar-10.webp",
-    "/assets/imgs/template/avatar/avatar-11.webp",
-    "/assets/imgs/template/avatar/avatar-12.webp",
-    "/assets/imgs/template/avatar/avatar-13.webp",
-    "/assets/imgs/template/avatar/avatar-14.webp",
-];
-
 const FOOTER_TAGS = [
     "[ AI-powered ]",
     "[ Business-focused ]",
@@ -168,8 +160,8 @@ export default function Section2() {
                                         <div className="d-flex align-items-center gap-3 mb-3">
                                             <div className="sec-2-home-5__avatar rounded-3 overflow-hidden flex-shrink-0">
                                                 <img
-                                                    src="/assets/imgs/template/avatar/avatar-10.webp"
-                                                    alt="Muhammad Ali Raza"
+                                                    src="/assets/imgs/logos/airbridge-devs.png"
+                                                    alt="AirBridge Devs logo"
                                                     width={56}
                                                     height={56}
                                                     className="img-cover" loading="lazy" />
@@ -193,19 +185,7 @@ export default function Section2() {
                                             &quot;Shayan&apos;s framework for cutting the cost of AI applications was practical
                                             and easy to follow. He&apos;s sharp, reliable and easy to work with.&quot;
                                         </blockquote>
-                                        <div className="sec-2-home-5__avatars-row d-flex gap-2">
-                                            {AVATAR_IMGS.map((src, i) => (
-                                                <div key={i} className="sec-2-home-5__avatar-sm">
-                                                    <img
-                                                        src={src}
-                                                        alt="Klarus AI"
-                                                        width={65}
-                                                        height={65}
-                                                        className="img-cover" loading="lazy" />
-                                                </div>
-                                            ))}
-                                        </div>
-                                        <span className="neutral-500 small d-block mt-60 pb-145">[Since 2025]</span>
+                                        <span className="neutral-500 small d-block mt-4 pb-145">[Since 2025]</span>
                                         <div className="sec-2-home-5__product-img-wrap p-absolute bottom-0 end-0">
                                             <img
                                                 src="/assets/imgs/pages/img-104.webp"

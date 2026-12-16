@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { getBlogPost, type BlogPost } from "@/lib/supabase";
+import { getBlogPost, type BlogPost } from "@/lib/content";
 
 interface BlogPostCtx {
   data: BlogPost | null;
@@ -9,7 +9,7 @@ interface BlogPostCtx {
 
 const Ctx = createContext<BlogPostCtx>({ data: null, loading: true });
 
-const FALLBACK_SLUG = "how-ai-automation-is-changing-businesses-2025";
+const FALLBACK_SLUG = "rag-support-agent-instagram-dms";
 
 export function BlogPostProvider({ children }: { children: React.ReactNode }) {
   const { slug } = useParams<{ slug?: string }>();

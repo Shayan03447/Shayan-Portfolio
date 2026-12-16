@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useCaseStudy } from "./CaseStudyContext";
-import { getRelatedCaseStudies, type CaseStudy } from "@/lib/supabase";
+import { getRelatedCaseStudies, type CaseStudy } from "@/lib/content";
 
 const ArrowIcon = (
     <svg width="22" height="22" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -34,7 +34,7 @@ export default function Section8() {
                 <div className="row mb-60">
                     <div className="col-lg-8">
                         <p className="sec-8-portfolio-details-3__title fz-font-3xl fw-500 neutral-950 mb-0 at_fade_anim" data-fade-from="bottom" data-delay=".15">
-                            More work from Klarus AI
+                            More of my work
                         </p>
                     </div>
                 </div>

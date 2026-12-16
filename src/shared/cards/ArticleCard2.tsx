@@ -47,7 +47,7 @@ export default function ArticleCard2({
           <Link to={linkAuthor} className="blog-card-2__author">
             {author}
           </Link>
-          <span className="blog-card-2__meta-text"> – {date}</span>
+          {date && <span className="blog-card-2__meta-text"> – {date}</span>}
         </p>
       </div>
     </article>

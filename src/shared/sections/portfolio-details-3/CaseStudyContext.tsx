@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { getCaseStudy, type CaseStudy } from "@/lib/supabase";
+import { getCaseStudy, type CaseStudy } from "@/lib/content";
 
 interface CaseStudyCtx {
   data: CaseStudy | null;
@@ -9,7 +9,7 @@ interface CaseStudyCtx {
 
 const Ctx = createContext<CaseStudyCtx>({ data: null, loading: true });
 
-const FALLBACK_SLUG = "growthbase-sales-automation";
+const FALLBACK_SLUG = "ai-support-agent-social-dms";
 
 export function CaseStudyProvider({ children }: { children: React.ReactNode }) {
   const { slug } = useParams<{ slug?: string }>();

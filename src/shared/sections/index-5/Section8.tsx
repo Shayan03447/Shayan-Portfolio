@@ -24,6 +24,7 @@ const ARROW_CIRCLE_SVG = (
 
 const BLOG_POSTS = [
     {
+        slug: "why-rag-chatbots-give-wrong-answers",
         img: "/assets/imgs/pages/img-114.webp",
         title:
             "Why Most RAG Chatbots Give Wrong Answers (and How to Fix It)",
@@ -33,6 +34,7 @@ const BLOG_POSTS = [
         date: "",
     },
     {
+        slug: "n8n-or-custom-python",
         img: "/assets/imgs/pages/img-115.webp",
         title:
             "n8n or Custom Python: Which One for Your AI Automation?",
@@ -74,13 +76,13 @@ export default function Section8() {
                                 data-fade-from="bottom"
                                 data-ease="bounce"
                             >
-                                <Link className="at-btn-circle" to="/archive-1">
+                                <Link className="at-btn-circle" to="/archive-4">
                                     {ARROW_CIRCLE_SVG}
                                 </Link>
-                                <Link className="at-btn z-index-1" to="/archive-1">
+                                <Link className="at-btn z-index-1" to="/archive-4">
                                     View all articles
                                 </Link>
-                                <Link className="at-btn-circle" to="/archive-1">
+                                <Link className="at-btn-circle" to="/archive-4">
                                     {ARROW_CIRCLE_SVG}
                                 </Link>
                             </div>
@@ -91,7 +93,7 @@ export default function Section8() {
                         {/* Feature / hero post */}
                         <div className="col-lg-4 col-12">
                             <div className="alt-portfolio-item mb-30 at-hover-item">
-                                <Link to="/blog-details" className="alt-portfolio-thumb mb-15 p-relative fix d-block">
+                                <Link to="/blog-details/rag-support-agent-instagram-dms" className="alt-portfolio-thumb mb-15 p-relative fix d-block">
                                     <img
                                         className="w-100 scale-img-from-to"
                                         data-value-1="1.5"
@@ -123,7 +125,7 @@ export default function Section8() {
                             <div key={i} className="col-lg-4 col-12">
                                 <div>
                                     <div className="blog-card__thumb rounded-4 hover-effect-1">
-                                        <Link to="/blog-details" className="blog-card__img-link">
+                                        <Link to={`/blog-details/${post.slug}`} className="blog-card__img-link">
                                             <span className="anim-zoomin">
                                                 <img
                                                     src={post.img}
@@ -136,7 +138,7 @@ export default function Section8() {
                                     </div>
                                     <div className="blog-card__content mt-30">
                                         <h5 className="blog-card__title">
-                                            <Link to="/blog-details" className="blog-card__title-link">
+                                            <Link to={`/blog-details/${post.slug}`} className="blog-card__title-link">
                                                 {post.title}
                                             </Link>
                                         </h5>

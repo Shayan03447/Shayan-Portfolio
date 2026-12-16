@@ -3,9 +3,9 @@ import { Link } from "react-router-dom";
 
 const QUICK_LINKS_1 = [
     { label: "Home", href: "/" },
-    { label: "About", href: "/about-1" },
-    { label: "Works", href: "/portfolio-1" },
-    { label: "Contact", href: "/contact-1" },
+    { label: "Portfolio", href: "/portfolio-3" },
+    { label: "Blog", href: "/archive-4" },
+    { label: "Contact", href: "/contact-2" },
 ];
 
 const TAGS = [

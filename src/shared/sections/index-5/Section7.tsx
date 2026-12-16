@@ -34,7 +34,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     {
         name: "Asad Ghalib",
         roleLine: "CTO\nAtrium Solutions",
-        avatar: "/assets/imgs/template/avatar/avatar-10.webp",
+        avatar: "/assets/imgs/logos/atrium-solutions.png",
         quote:
             '"Shayan is the kind of engineer you can hand a business problem, not just a ticket. He built our support and sales agents end to end, made sound architecture choices, and kept them stable in daily production use."',
         headerFirst: true,
@@ -43,7 +43,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     {
         name: "Muhammad Ali Raza",
         roleLine: "CEO\nAirBridge Devs",
-        avatar: "/assets/imgs/template/avatar/avatar-12.webp",
+        avatar: "/assets/imgs/logos/airbridge-devs.png",
         quote:
             '"From start to finish, the transition from raw data to a production-ready API was seamless. The efficiency gains in our pipeline exceeded all expectations."',
         headerFirst: false,
@@ -83,7 +83,7 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
                 <div className="sec-2-home-5__avatar-sm">
                     <img
                         src={item.avatar}
-                        alt="Klarus AI"
+                        alt={item.name}
                         width={65}
                         height={65}
                         className="img-cover" loading="lazy" />
@@ -123,7 +123,7 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
                             <div className="sec-2-home-5__avatar-sm">
                                 <img
                                     src={item.avatar}
-                                    alt="Klarus AI"
+                                    alt={item.name}
                                     width={65}
                                     height={65}
                                     className="img-cover" loading="lazy" />

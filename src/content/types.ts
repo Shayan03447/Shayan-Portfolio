@@ -1,12 +1,5 @@
-import { createClient } from "@supabase/supabase-js";
-
-const SUPABASE_URL = "https://lqtwxjwawuotptkrgtpd.supabase.co";
-const SUPABASE_ANON_KEY =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxxdHd4andhd3VvdHB0a3JndHBkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0MDYzOTgsImV4cCI6MjA5NTk4MjM5OH0.EKMdA7yNHZt7YFYekjwVzUhBPUzyEdP6Iu79AW_S2-s";
-
-export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-// ── Types ──────────────────────────────────────────────────────────────────
+// Shapes of the content shown on the Portfolio and Blog pages.
+// The data itself lives in caseStudies.ts and blogPosts.ts next to this file.
 
 export interface BlogPost {
   id: string;
@@ -94,54 +87,4 @@ export interface CaseStudy {
   closing_image: string | null;
   related_slugs: string[];
   sort_order: number;
-}
-
-// ── Queries ────────────────────────────────────────────────────────────────
-
-export async function getBlogPosts(): Promise<BlogPost[]> {
-  const { data, error } = await supabase
-    .from("blog_posts")
-    .select("*")
-    .order("sort_order", { ascending: true });
-  if (error) throw error;
-  return data as BlogPost[];
-}
-
-export async function getBlogPost(slug: string): Promise<BlogPost | null> {
-  const { data, error } = await supabase
-    .from("blog_posts")
-    .select("*")
-    .eq("slug", slug)
-    .single();
-  if (error) return null;
-  return data as BlogPost;
-}
-
-export async function getCaseStudies(): Promise<CaseStudy[]> {
-  const { data, error } = await supabase
-    .from("case_studies")
-    .select("*")
-    .order("sort_order", { ascending: true });
-  if (error) throw error;
-  return data as CaseStudy[];
-}
-
-export async function getCaseStudy(slug: string): Promise<CaseStudy | null> {
-  const { data, error } = await supabase
-    .from("case_studies")
-    .select("*")
-    .eq("slug", slug)
-    .single();
-  if (error) return null;
-  return data as CaseStudy;
-}
-
-export async function getRelatedCaseStudies(slugs: string[]): Promise<CaseStudy[]> {
-  if (!slugs.length) return [];
-  const { data, error } = await supabase
-    .from("case_studies")
-    .select("*")
-    .in("slug", slugs);
-  if (error) return [];
-  return data as CaseStudy[];
 }

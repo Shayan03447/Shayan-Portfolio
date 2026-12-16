@@ -46,13 +46,15 @@ export default function PortfolioCard3({
                             className="w-100 h-100 img-cover" loading="lazy" />
                     </Link>
                     <div className="card_case__studies-metric-overlay">
-                        <h4 className="card_case__studies-metric-value mb-0">
-                            <OdometerCounter
-                                count={Number(metricValue) || 0}
-                                prefix={metricPrefix}
-                                suffix="%"
-                            />
-                        </h4>
+                        {metricValue !== "" && (
+                            <h4 className="card_case__studies-metric-value mb-0">
+                                <OdometerCounter
+                                    count={Number(metricValue) || 0}
+                                    prefix={metricPrefix}
+                                    suffix="%"
+                                />
+                            </h4>
+                        )}
                         <span className="card_case__studies-metric-label">{metricLabel}</span>
                     </div>
                     <div className="card_case__studies-tags-overlay">

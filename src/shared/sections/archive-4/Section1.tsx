@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
 import ArticleCard2 from "@/shared/cards/ArticleCard2";
-import { getBlogPosts, type BlogPost } from "@/lib/supabase";
+import { formatDate, getBlogPosts, type BlogPost } from "@/lib/content";
 
 const INITIAL_VISIBLE = 4;
 const LOAD_MORE_STEP = 4;
@@ -107,7 +107,7 @@ export default function Section1() {
                                 title={post.title}
                                 excerpt={post.excerpt}
                                 author={post.author}
-                                date={new Date(post.published_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
+                                date={formatDate(post.published_at)}
                             />
                         ))}
                         {hasMore && (

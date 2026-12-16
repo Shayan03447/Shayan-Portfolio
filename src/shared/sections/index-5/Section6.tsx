@@ -31,7 +31,7 @@ const JOURNEY_ITEMS = [
     {
         date: "May 2026 – Present",
         title: "AI Automation Engineer",
-        company: "[Atrium Solution]",
+        company: "[Atrium Solutions]",
         desc: "Audited business departments and built AI systems for them: a RAG support agent that answers Instagram and Facebook messages, an AI sales agent that collects leads and audits websites and SEO, and an email outreach system.",
     },
     {

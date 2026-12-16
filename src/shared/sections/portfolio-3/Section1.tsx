@@ -3,14 +3,7 @@ import { Link } from "react-router-dom";
 import PortfolioCard3 from "@/shared/cards/PortfolioCard3";
 import OdometerCounter from "@/shared/elements/OdometerCounter";
 import PortfolioFilterSort, { type FilterValue } from "@/shared/sections/portfolio-1/PortfolioFilterSort";
-import { getCaseStudies, type CaseStudy } from "@/lib/supabase";
-
-const AVATARS = [
-    "/assets/imgs/template/avatar/avatar-10.webp",
-    "/assets/imgs/template/avatar/avatar-11.webp",
-    "/assets/imgs/template/avatar/avatar-12.webp",
-    "/assets/imgs/template/avatar/avatar-13.webp",
-];
+import { getCaseStudies, type CaseStudy } from "@/lib/content";
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -60,21 +53,16 @@ export default function Section1() {
             <div className="container pb-60">
                 <div className="row g-4 align-items-end">
                     <div className="col-xxl-8 col-lg-7">
-                        <h1 className="fz-ds-1 fw-500">What We&apos;ve Built</h1>
+                        <h1 className="fz-ds-1 fw-500">What I&apos;ve Built</h1>
                         <p className="fz-font-lg neutral-900 mb-0">
-                            A thoughtful selection of work shaped by simplicity and meaningful outcomes.
+                            AI agents, automations and RAG systems built for real business problems.
                         </p>
                     </div>
                     <div className="col-xxl-3 col-lg-5 ms-lg-auto">
-                        <div className="sec-2-home-5__avatars-row d-flex justify-content-lg-end gap-2">
-                            {AVATARS.map((src, i) => (
-                                <div key={i} className="sec-2-home-5__avatar-sm at-offcanvas-gallery-img">
-                                    <img className="img-cover" src={src} alt="" width={48} height={48} loading="lazy" />
-                                </div>
-                            ))}
-                        </div>
-                        <h6 className="fw-500 fz-font-lg text-lg-end mt-3 mb-0">
-                            info@klarus.io / (212) 555-7398
+                        <h6 className="fw-500 fz-font-lg text-lg-end mb-0">
+                            <a href="mailto:shayanali03447@gmail.com">shayanali03447@gmail.com</a>
+                            <br />
+                            <a href="tel:+923158727970">+923158727970</a>
                         </h6>
                     </div>
                     <div className="col-12">
@@ -104,9 +92,9 @@ export default function Section1() {
                                                     <p className="card_case__studies-desc">{featured.featured_description}</p>
                                                     <div className="card_case__studies-metrics">
                                                         <div className="card_case__studies-metric">
-                                                            <h4 className="card_case__studies-metric-value mb-0">
+                                                            {featured.metric_value !== "" && <h4 className="card_case__studies-metric-value mb-0">
                                                                 <OdometerCounter count={Number(featured.metric_value) || 0} prefix={featured.metric_prefix} suffix="%" />
-                                                            </h4>
+                                                            </h4>}
                                                             <span className="card_case__studies-metric-label">{featured.metric_label}</span>
                                                         </div>
                                                         {featured.featured_metric_2_value && (

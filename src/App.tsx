@@ -65,6 +65,14 @@ export default function App() {
     <Routes>
       <Route element={<MainLayout headerStyle={5} footerStyle={5} />}>
         <Route path="/" element={<Home5Page />} />
+        {/* Shayan's own pages: same navbar and footer as Home */}
+        <Route path="/archive-4" element={<Archive4Page />} />
+        <Route path="/blog-details" element={<BlogDetailsPage />} />
+        <Route path="/blog-details/:slug" element={<BlogDetailsPage />} />
+        <Route path="/contact-2" element={<Contact2Page />} />
+        <Route path="/portfolio-3" element={<Portfolio3Page />} />
+        <Route path="/portfolio-details-3" element={<PortfolioDetails3Page />} />
+        <Route path="/portfolio-details-3/:slug" element={<PortfolioDetails3Page />} />
       </Route>
       <Route element={<MainLayout headerStyle={1} footerStyle={1} />}>
         <Route path="/index-dark" element={<Home16Page />} />
@@ -90,25 +98,18 @@ export default function App() {
         <Route path="/archive-1" element={<Archive1Page />} />
         <Route path="/archive-2" element={<Archive2Page />} />
         <Route path="/archive-3" element={<Archive3Page />} />
-        <Route path="/archive-4" element={<Archive4Page />} />
-        <Route path="/blog-details" element={<BlogDetailsPage />} />
-        <Route path="/blog-details/:slug" element={<BlogDetailsPage />} />
         <Route path="/coming-soon" element={<ComingSoonPage />} />
         <Route path="/contact-1" element={<Contact1Page />} />
-        <Route path="/contact-2" element={<Contact2Page />} />
         <Route path="/faqs" element={<FaqsPage />} />
         <Route path="/index-2" element={<Home2Page />} />
         <Route path="/index-2-dark" element={<Home2Page />} />
         <Route path="/portfolio-1" element={<Portfolio1Page />} />
         <Route path="/portfolio-2" element={<Portfolio2Page />} />
-        <Route path="/portfolio-3" element={<Portfolio3Page />} />
         <Route path="/portfolio-4" element={<Portfolio4Page />} />
         <Route path="/portfolio-5" element={<Portfolio5Page />} />
         <Route path="/portfolio-6" element={<Portfolio6Page />} />
         <Route path="/portfolio-details-1" element={<PortfolioDetails1Page />} />
         <Route path="/portfolio-details-2" element={<PortfolioDetails2Page />} />
-        <Route path="/portfolio-details-3" element={<PortfolioDetails3Page />} />
-        <Route path="/portfolio-details-3/:slug" element={<PortfolioDetails3Page />} />
         <Route path="/portfolio-details-4" element={<PortfolioDetails4Page />} />
         <Route path="/portfolio-details-6" element={<PortfolioDetails6Page />} />
         <Route path="/pricing" element={<PricingPage />} />
