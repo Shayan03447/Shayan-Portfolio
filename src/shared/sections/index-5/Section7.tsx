@@ -201,8 +201,8 @@ export default function Section7() {
                                 <div className="team-card-image">
                                     <div className="anim-zoomin">
                                         <img
-                                            src="/assets/imgs/pages/img-112.webp"
-                                            alt="Klarus AI"
+                                            src="/assets/imgs/shayan/shayan-portrait.webp"
+                                            alt="Shayan"
                                             width={450}
                                             height={500}
                                             className="img-cover" loading="lazy" />

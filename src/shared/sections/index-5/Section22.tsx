@@ -40,20 +40,31 @@ const QUOTE_ICON_SVG = (
 );
 
 const HERO_LIST_ITEMS = [
+    // What clients buy
     "AI agents for sales, support and operations",
+    "Lead capture & qualification",
+    "Automated follow-ups & routing",
+    "CRM & WhatsApp integrations",
+    "Workflow discovery & process mapping",
+    "Automation: connecting systems, teams and workflows",
+    "Custom software for real business needs",
+    "Operational reporting systems",
+    // How it gets built
     "AI agent architecture & development",
-    "Retrieval-augmented generation system",
+    "RAG systems (retrieval-augmented generation)",
     "Tool calling & workflow orchestration",
-    "Knowledge bases & integration",
+    "Knowledge bases & data integration",
+    "API design & development",
     "Testing, deployment & monitoring",
 ];
 
 const SKILLS_LIST_ITEMS = [
-    "LangChain Ecosystem, n8n, Arize.AI, RAG",
-    "Next.js, Node.js, Streamlit, chat widgets",
-    "Python, JavaScript, FastAPI, REST API",
-    "PostgreSQL, MongoDB, vector databases",
-    "AWS, GCP, VPS deployment",
+    { label: "AI agents", tools: "LangChain, LangGraph, CrewAI, Google ADK" },
+    { label: "LLM & RAG", tools: "LLM APIs, Hugging Face, vector databases" },
+    { label: "Automation", tools: "n8n, REST APIs, webhooks" },
+    { label: "Backend & frontend", tools: "Python, FastAPI, Node.js, Next.js, Streamlit" },
+    { label: "Databases", tools: "PostgreSQL, MongoDB" },
+    { label: "MLOps & deployment", tools: "Docker, GitHub Actions, DVC, Arize AI, AWS, GCP" },
 ];
 const AVATAR_IMGS = [
     "/assets/imgs/template/avatar/avatar-10.webp",
@@ -117,11 +128,10 @@ export default function Section2() {
                                                 <h6 className="sec-2-home-5__hero-title text-white fw-bold mb-0">
                                                     AI that does real work <br /> in your business.
                                                 </h6>
-                                                <span className="text-white opacity-75 text-nowrap">© 2026</span>
                                             </div>
                                             <div className="d-flex justify-content-between align-items-end flex-wrap gap-2">
                                                 <span className="text-white fz-font-body">
-                                                    2+ Years <br /> Of Building AI-Product
+                                                    2+ years <br /> building AI products
                                                 </span>
                                                 <Link
                                                     className="at-btn bg-neutral-0 changeless text-dark py-2 px-3 fz-font-body"
@@ -170,10 +180,10 @@ export default function Section2() {
                                             </div>
                                         </div>
                                         <div className="sec-2-home-5__stars mb-3">
-                                            {[true, true, true, false, false].map((filled, i) => (
+                                            {[true, true, true, true, true].map((filled, i) => (
                                                 <span
                                                     key={i}
-                                                    className={`sec-2-home-5__star opacity-25 ${filled ? "sec-2-home-5__star--filled" : ""}`}
+                                                    className={`sec-2-home-5__star ${filled ? "sec-2-home-5__star--filled" : ""}`}
                                                 >
                                                     {STAR_SVG}
                                                 </span>
@@ -195,7 +205,7 @@ export default function Section2() {
                                                 </div>
                                             ))}
                                         </div>
-                                        <span className="neutral-500 small d-block mt-60 pb-145">[Since 2023]</span>
+                                        <span className="neutral-500 small d-block mt-60 pb-145">[Since 2025]</span>
                                         <div className="sec-2-home-5__product-img-wrap p-absolute bottom-0 end-0">
                                             <img
                                                 src="/assets/imgs/pages/img-104.webp"
@@ -214,18 +224,24 @@ export default function Section2() {
                             <div className="col-xxl-4 col-12">
                                 <div className="sec-2-home-5__col sec-2-home-5__col--three">
                                     <div className="sec-2-home-5__card sec-2-home-5__card--small rounded-4 bg-neutral-0 p-4 p-md-5 p-relative fix mb-20">
-                                        <div className="pb-80 d-flex justify-content-between flex-md-row flex-column">
-                                            <div>
-                                                <div className="sec-2-home-5__stat mb-2">5</div>
-                                                <p className="neutral-900 fw-semibold mb-4">
-                                                    Build AI systems, intelligent agents, and software products that solve
-                                                    problems and improve customer experiences.
-                                                </p>
+                                        <div className="pb-80 d-flex flex-column">
+                                            <div className="d-flex align-items-center gap-3 mb-3">
+                                                <div className="sec-2-home-5__stat">5</div>
+                                                <span className="neutral-900 fw-semibold lh-sm">
+                                                    AI systems <br /> built &amp; shipped
+                                                </span>
                                             </div>
+                                            <p className="neutral-700 mb-4">
+                                                AI agents, automations and software products that solve real problems
+                                                and improve customer experience.
+                                            </p>
+                                            <span className="neutral-500 small text-uppercase mb-2">Tech stack</span>
                                             <ul className="sec-2-home-5__list sec-2-home-5__list--sm list-unstyled mb-0">
                                                 {SKILLS_LIST_ITEMS.map((item, i) => (
                                                     <li key={i} className="sec-2-home-5__list-item">
-                                                        {item}
+                                                        <span>
+                                                            <strong className="fw-700">{item.label}:</strong> {item.tools}
+                                                        </span>
                                                     </li>
                                                 ))}
                                             </ul>

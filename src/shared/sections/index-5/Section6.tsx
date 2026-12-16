@@ -106,8 +106,8 @@ export default function Section6() {
                                     className="w-100 scale-img-from-to"
                                     data-value-1="1.5"
                                     data-value-2="1"
-                                    src="/assets/imgs/pages/img-111.webp"
-                                    alt="Klarus AI"
+                                    src="/assets/imgs/shayan/shayan-card.webp"
+                                    alt="Shayan"
                                     width={550}
                                     height={540} loading="lazy" />
                                 <div className="alt-portfolio-btn">

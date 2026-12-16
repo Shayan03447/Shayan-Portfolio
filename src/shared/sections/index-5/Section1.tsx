@@ -72,7 +72,7 @@ export default function Section1() {
                                 >
                                     <img
                                         src="/assets/imgs/pages/img-101.webp"
-                                        alt="Klarus AI"
+                                        alt=""
                                         width={560}
                                         height={860}
                                         className="d-none d-lg-block" loading="lazy" />
