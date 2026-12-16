@@ -2,8 +2,21 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import PortfolioCard3 from "@/shared/cards/PortfolioCard3";
 import OdometerCounter from "@/shared/elements/OdometerCounter";
-import PortfolioFilterSort, { type FilterValue } from "@/shared/sections/portfolio-1/PortfolioFilterSort";
-import { getCaseStudies, type CaseStudy } from "@/lib/content";
+import PortfolioFilterSort, { type FilterOption, type FilterValue } from "@/shared/sections/portfolio-1/PortfolioFilterSort";
+
+// Filter buttons. Each `value` must match the `category` of projects in src/content/caseStudies.ts.
+const FILTERS: FilterOption[] = [
+    { value: "all", label: "All Work" },
+    { value: "ai-agents", label: "AI Agents" },
+    { value: "automation", label: "Automation" },
+    { value: "rag-mlops", label: "RAG & MLOps" },
+];
+import { getProjects, type CaseStudy } from "@/lib/content";
+
+// A project card opens its GitHub repo (demo_url); without one, its detail page.
+const projectLink = (p: CaseStudy) => p.demo_url ?? `/portfolio-details-3/${p.slug}`;
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+const externalProps = (href: string) => (isExternal(href) ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -29,7 +42,7 @@ export default function Section1() {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        getCaseStudies().then((data) => {
+        getProjects().then((data) => {
             setFeatured(data.find((d) => d.is_featured) ?? null);
             setAllItems(data.filter((d) => !d.is_featured));
             setLoading(false);
@@ -39,7 +52,7 @@ export default function Section1() {
     const portfolioItems = allItems.map((item) => ({
         classList: "col-lg-6",
         category: item.category as FilterValue,
-        link: `/portfolio-details-3/${item.slug}`,
+        link: projectLink(item),
         img: item.card_image,
         title: item.title,
         metricPrefix: item.metric_prefix,
@@ -74,18 +87,18 @@ export default function Section1() {
             <div className="container">
                 {loading && <p className="neutral-500 pb-60">Loading projects…</p>}
                 {!loading && (
-                    <PortfolioFilterSort items={portfolioItems}>
-                        {(visibleItems, { hasMore, onLoadMore }) => (
+                    <PortfolioFilterSort items={portfolioItems} filterOptions={FILTERS}>
+                        {(visibleItems, { hasMore, onLoadMore, activeFilter }) => (
                             <div className="row align-items-center g-4">
                                 {/* Featured card */}
-                                {featured && (
+                                {featured && (activeFilter === "all" || activeFilter === featured.category) && (
                                     <div className="col-12">
                                         <div className="card_case__studies-list card_case__studies">
                                             <div className="card_case__studies-card">
                                                 <div className="card_case__studies-left">
                                                     <span className="card_case__studies-featured-tag">Featured case</span>
                                                     <h4 className="card_case__studies-title">
-                                                        <Link to={`/portfolio-details-3/${featured.slug}`}>
+                                                        <Link to={projectLink(featured)} {...externalProps(projectLink(featured))}>
                                                             {featured.title}
                                                         </Link>
                                                     </h4>
@@ -115,15 +128,15 @@ export default function Section1() {
                                                                 <Link key={tag} to="#" className="card_case__studies-tag">{tag}</Link>
                                                             ))}
                                                         </div>
-                                                        <Link to={`/portfolio-details-3/${featured.slug}`} className="card_case__studies-link text-white">
-                                                            <span className="text-white text-nowrap">View case</span>
+                                                        <Link to={projectLink(featured)} {...externalProps(projectLink(featured))} className="card_case__studies-link text-white">
+                                                            <span className="text-white text-nowrap">{isExternal(projectLink(featured)) ? "View on GitHub" : "View project"}</span>
                                                             {PLUS_ICON}
                                                         </Link>
                                                     </div>
                                                 </div>
                                                 <div className="card_case__studies-right">
                                                     <div className="card_case__studies-thumb anim-zoomin">
-                                                        <Link to={`/portfolio-details-3/${featured.slug}`}>
+                                                        <Link to={projectLink(featured)} {...externalProps(projectLink(featured))}>
                                                             <img src={featured.featured_image ?? featured.card_image} alt={featured.title} width={800} height={500} className="img-cover" loading="lazy" />
                                                         </Link>
                                                         {featured.featured_video_url && (

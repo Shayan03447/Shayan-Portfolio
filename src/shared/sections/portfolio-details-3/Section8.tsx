@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useCaseStudy } from "./CaseStudyContext";
-import { getRelatedCaseStudies, type CaseStudy } from "@/lib/content";
+import { detailPath, getRelated, type CaseStudy } from "@/lib/content";
 
 const ArrowIcon = (
     <svg width="22" height="22" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -10,15 +10,16 @@ const ArrowIcon = (
 );
 
 export default function Section8() {
-    const { data: cs, loading } = useCaseStudy();
+    const { data: cs, loading, kind } = useCaseStudy();
     const [related, setRelated] = useState<CaseStudy[]>([]);
 
     useEffect(() => {
         if (!cs?.related_slugs?.length) return;
-        getRelatedCaseStudies(cs.related_slugs).then(setRelated);
-    }, [cs]);
+        getRelated(kind, cs.related_slugs).then(setRelated);
+    }, [cs, kind]);
 
-    if (loading || !cs) return <section className="sec-8-portfolio-details-3 overflow-hidden pt-100 pb-150" />;
+    if (loading || !cs) return loading ? <section className="sec-8-portfolio-details-3 overflow-hidden pt-100 pb-150" /> : null;
+    if (!related.length) return null;
 
     return (
         <section className="sec-8-portfolio-details-3 overflow-hidden pt-100 pb-150">
@@ -27,7 +28,7 @@ export default function Section8() {
                     <div className="col-12">
                         <div className="sec-8-portfolio-details-3__eyebrow d-flex align-items-center gap-2 at_fade_anim" data-fade-from="left" data-delay=".05">
                             <span className="sec-8-portfolio-details-3__plus" aria-hidden="true"></span>
-                            <h2 className="h6 fw-600 mb-0">Related projects</h2>
+                            <h2 className="h6 fw-600 mb-0">{kind === "case-study" ? "More case studies" : "Related projects"}</h2>
                         </div>
                     </div>
                 </div>
@@ -41,7 +42,7 @@ export default function Section8() {
                 <div className="row g-4 g-lg-5">
                     {related.slice(0, 2).map((r, i) => (
                         <div key={r.slug} className="col-md-6 at_fade_anim" data-fade-from="bottom" data-delay={i === 0 ? ".1" : ".25"}>
-                            <Link to={`/portfolio-details-3/${r.slug}`} className="sec-8-portfolio-details-3__card at-image-hover d-block">
+                            <Link to={detailPath(kind, r.slug)} className="sec-8-portfolio-details-3__card at-image-hover d-block">
                                 <figure className="sec-8-portfolio-details-3__thumb">
                                     <img className="anim-zoomin" src={r.card_image} alt={r.title} loading="lazy" />
                                 </figure>

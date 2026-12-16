@@ -39,6 +39,7 @@ import PortfolioCurtainPage from "@/pages/PortfolioCurtainPage";
 import PortfolioDetails1Page from "@/pages/PortfolioDetails1Page";
 import PortfolioDetails2Page from "@/pages/PortfolioDetails2Page";
 import PortfolioDetails3Page from "@/pages/PortfolioDetails3Page";
+import CaseStudiesPage from "@/pages/CaseStudiesPage";
 import PortfolioDetails4Page from "@/pages/PortfolioDetails4Page";
 import PortfolioDetails5Page from "@/pages/PortfolioDetails5Page";
 import PortfolioDetails6Page from "@/pages/PortfolioDetails6Page";
@@ -73,6 +74,8 @@ export default function App() {
         <Route path="/portfolio-3" element={<Portfolio3Page />} />
         <Route path="/portfolio-details-3" element={<PortfolioDetails3Page />} />
         <Route path="/portfolio-details-3/:slug" element={<PortfolioDetails3Page />} />
+        <Route path="/case-studies" element={<CaseStudiesPage />} />
+        <Route path="/case-studies/:slug" element={<PortfolioDetails3Page kind="case-study" />} />
       </Route>
       <Route element={<MainLayout headerStyle={1} footerStyle={1} />}>
         <Route path="/index-dark" element={<Home16Page />} />

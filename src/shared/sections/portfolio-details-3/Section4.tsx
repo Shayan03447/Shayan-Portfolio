@@ -2,7 +2,8 @@ import { useCaseStudy } from "./CaseStudyContext";
 
 export default function Section4() {
     const { data: cs, loading } = useCaseStudy();
-    if (loading || !cs) return <section className="sec-4-portfolio-details-3 overflow-hidden pt-100 pb-100 bg-neutral-950 changeless" />;
+    if (loading || !cs) return loading ? <section className="sec-4-portfolio-details-3 overflow-hidden pt-100 pb-100 bg-neutral-950 changeless" /> : null;
+    if (!cs.process_steps.length) return null;
 
     return (
         <section className="sec-4-portfolio-details-3 overflow-hidden pt-100 pb-100 bg-neutral-950 changeless">

@@ -3,6 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 const NAV_LINKS = [
     { to: "/", label: "Home" },
     { to: "/portfolio-3", label: "Portfolio" },
+    { to: "/case-studies", label: "Case Studies" },
     { to: "/contact-2", label: "Contact" },
 ];
 

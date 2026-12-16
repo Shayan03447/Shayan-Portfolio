@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 
-export type FilterValue = "all" | "design" | "photography" | "marketing";
+// "all" plus whatever category values a page uses (template pages: design, photography, marketing).
+export type FilterValue = string;
 export type SortValue = "latest" | "oldest" | "most-popular";
 
 export type PortfolioFilterSortItem = {
@@ -9,6 +10,7 @@ export type PortfolioFilterSortItem = {
 };
 
 export type LoadMoreProps = {
+    activeFilter: FilterValue;
     hasMore: boolean;
     onLoadMore: () => void;
 };
@@ -16,7 +18,9 @@ export type LoadMoreProps = {
 const INITIAL_PAGE_SIZE = 4;
 const LOAD_MORE_SIZE = 4;
 
-const FILTER_OPTIONS: { value: FilterValue; label: string }[] = [
+export type FilterOption = { value: FilterValue; label: string };
+
+const FILTER_OPTIONS: FilterOption[] = [
     { value: "all", label: "All Work" },
     { value: "design", label: "UI / UX Design" },
     { value: "photography", label: "Photography" },
@@ -34,6 +38,8 @@ type PortfolioFilterSortProps<T extends PortfolioFilterSortItem> = {
     filterFlexClassName?: string;
     /** Optional: render an empty column before the filter column (e.g. "col-2") */
     leadingColumnClassName?: string;
+    /** Optional: the filter buttons. The first should be { value: "all", ... }. */
+    filterOptions?: FilterOption[];
 };
 
 export default function PortfolioFilterSort<T extends PortfolioFilterSortItem>({
@@ -43,6 +49,7 @@ export default function PortfolioFilterSort<T extends PortfolioFilterSortItem>({
     filterColumnClassName = "col-lg-8",
     filterFlexClassName = "",
     leadingColumnClassName,
+    filterOptions = FILTER_OPTIONS,
 }: PortfolioFilterSortProps<T>) {
     const [activeFilter, setActiveFilter] = useState<FilterValue>("all");
     const [sortBy, setSortBy] = useState<SortValue>("latest");
@@ -87,7 +94,7 @@ export default function PortfolioFilterSort<T extends PortfolioFilterSortItem>({
                 ) : null}
                 <div className={filterColumnClassName}>
                     <div className={`filter-portfolio d-flex flex-wrap align-items-center gap-2 ${filterFlexClassName}`.trim()}>
-                        {FILTER_OPTIONS.map(({ value, label }) => (
+                        {filterOptions.map(({ value, label }) => (
                             <button
                                 key={value}
                                 type="button"
@@ -129,7 +136,7 @@ export default function PortfolioFilterSort<T extends PortfolioFilterSortItem>({
                 <div className="col-12 pb-30" />
             </div>
             )}
-            {children(visibleItems, { hasMore, onLoadMore })}
+            {children(visibleItems, { hasMore, onLoadMore, activeFilter })}
         </>
     );
 }

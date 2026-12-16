@@ -2,7 +2,8 @@ import { useCaseStudy } from "./CaseStudyContext";
 
 export default function Section5() {
     const { data: cs, loading } = useCaseStudy();
-    if (loading || !cs) return <section className="sec-5-portfolio-details-3 overflow-hidden" />;
+    if (loading || !cs) return loading ? <section className="sec-5-portfolio-details-3 overflow-hidden" /> : null;
+    if (!cs.quote_text) return null;
 
     return (
         <section className="sec-5-portfolio-details-3 overflow-hidden">

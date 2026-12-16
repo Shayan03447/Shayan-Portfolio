@@ -2,7 +2,7 @@ import { useCaseStudy } from "./CaseStudyContext";
 
 export default function Section2() {
     const { data: cs, loading } = useCaseStudy();
-    if (loading || !cs) return <section className="sec-2-portfolio-details-3 overflow-hidden pt-100 pb-100" />;
+    if (loading || !cs) return loading ? <section className="sec-2-portfolio-details-3 overflow-hidden pt-100 pb-100" /> : null;
 
     const stats = [
         { num: cs.stat_1_num, label: cs.stat_1_label, delay: ".15" },

@@ -19,6 +19,8 @@ export type PortfolioCard3Props = {
     tags: string[];
 };
 
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+
 export default function PortfolioCard3({
     classList = "",
     category = "",
@@ -30,6 +32,7 @@ export default function PortfolioCard3({
     metricLabel,
     tags,
 }: PortfolioCard3Props) {
+    const ext = isExternal(link) ? { target: "_blank", rel: "noopener noreferrer" } : {};
     return (
         <div
             className={`card_case__studies-list card_case__studies card_case__studies-list--row ${classList}`.trim()}
@@ -37,7 +40,7 @@ export default function PortfolioCard3({
         >
             <div className="card_case__studies-card card_case__studies-card--overlay">
                 <div className="card_case__studies-visual">
-                    <Link to={link}>
+                    <Link to={link} {...ext}>
                         <img
                             src={img}
                             alt={title}
@@ -67,10 +70,10 @@ export default function PortfolioCard3({
                 </div>
                 <div className="card_case__studies-footer mt-10">
                     <h5 className="card_case__studies-footer-title">
-                        <Link to={link}>{title}</Link>
+                        <Link to={link} {...ext}>{title}</Link>
                     </h5>
-                    <Link to={link} className="card_case__studies-link text-white">
-                        <span className="text-white text-nowrap">View case</span>
+                    <Link to={link} {...ext} className="card_case__studies-link text-white">
+                        <span className="text-white text-nowrap">{isExternal(link) ? "View on GitHub" : "View case"}</span>
                         {PLUS_ICON}
                     </Link>
                 </div>

@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 const QUICK_LINKS_1 = [
     { label: "Home", href: "/" },
     { label: "Portfolio", href: "/portfolio-3" },
+    { label: "Case Studies", href: "/case-studies" },
     { label: "Blog", href: "/archive-4" },
     { label: "Contact", href: "/contact-2" },
 ];

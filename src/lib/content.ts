@@ -1,14 +1,27 @@
-// Reads Portfolio and Blog content from the local files in src/content.
-// These used to be Supabase queries; they keep the same names and return
-// Promises so the pages that call them did not need to change.
+// Reads site content from the local files in src/content.
+//   Projects      (Portfolio page)    → src/content/projects.ts
+//   Case studies  (Case Studies page) → src/content/caseStudies.ts
+//   Blog posts    (Blog page)         → src/content/blogPosts.ts
+// The functions return Promises so pages can treat them like data loading.
 
 import { BLOG_POSTS } from "@/content/blogPosts";
 import { CASE_STUDIES } from "@/content/caseStudies";
+import { PROJECTS } from "@/content/projects";
+import type { CaseStudy } from "@/content/types";
 
 export type { BlogPost, CaseStudy, GalleryCell, ProcessStep } from "@/content/types";
 
-const bySortOrder = <T extends { sort_order: number }>(a: T, b: T) => a.sort_order - b.sort_order;
+/** Which collection a detail page reads from. */
+export type ContentKind = "project" | "case-study";
 
+const bySortOrder = <T extends { sort_order: number }>(a: T, b: T) => a.sort_order - b.sort_order;
+const collection = (kind: ContentKind): CaseStudy[] => (kind === "project" ? PROJECTS : CASE_STUDIES);
+
+/** Page address for one entry of a collection. */
+export const detailPath = (kind: ContentKind, slug: string) =>
+  kind === "project" ? `/portfolio-details-3/${slug}` : `/case-studies/${slug}`;
+
+// ── Blog ──
 export async function getBlogPosts() {
   return [...BLOG_POSTS].sort(bySortOrder);
 }
@@ -17,16 +30,22 @@ export async function getBlogPost(slug: string) {
   return BLOG_POSTS.find((p) => p.slug === slug) ?? null;
 }
 
+// ── Projects and case studies ──
+export async function getProjects() {
+  return [...PROJECTS].sort(bySortOrder);
+}
+
 export async function getCaseStudies() {
   return [...CASE_STUDIES].sort(bySortOrder);
 }
 
-export async function getCaseStudy(slug: string) {
-  return CASE_STUDIES.find((c) => c.slug === slug) ?? null;
+export async function getEntry(kind: ContentKind, slug?: string) {
+  const items = collection(kind);
+  return (slug ? items.find((c) => c.slug === slug) : items[0]) ?? null;
 }
 
-export async function getRelatedCaseStudies(slugs: string[]) {
-  return CASE_STUDIES.filter((c) => slugs.includes(c.slug));
+export async function getRelated(kind: ContentKind, slugs: string[]) {
+  return collection(kind).filter((c) => slugs.includes(c.slug));
 }
 
 /** "2026-07-03" → "July 3, 2026"; empty or invalid dates give "". */

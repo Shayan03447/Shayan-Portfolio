@@ -2,7 +2,8 @@ import { useCaseStudy } from "./CaseStudyContext";
 
 export default function Section6() {
     const { data: cs, loading } = useCaseStudy();
-    if (loading || !cs) return <section className="sec-6-portfolio-details-3 overflow-hidden pt-100 pb-100" />;
+    if (loading || !cs) return loading ? <section className="sec-6-portfolio-details-3 overflow-hidden pt-100 pb-100" /> : null;
+    if (!cs.solution_heading && !cs.outcome_heading) return null;
 
     return (
         <section className="sec-6-portfolio-details-3 overflow-hidden pt-100 pb-100">
