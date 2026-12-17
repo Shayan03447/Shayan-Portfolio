@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">Salon Booking Agent architecture</title>
+  <desc id="d">Customer DMs flow through an ingest workflow that verifies and stores each event once, a processor that debounces, locks the conversation and runs the AI agent with an output guard, and a sender that delivers exactly one reply. PostgreSQL with pgvector is the source of truth. Staff approve deposits and resume the bot.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .box   { fill:#ffffff; stroke:#cbd5e1; stroke-width:1.5; }
+      .key   { fill:#eef2ff; stroke:#6366f1; stroke-width:1.5; }
+      .db    { fill:#ecfdf5; stroke:#10b981; stroke-width:1.5; }
+      .h     { font:600 19px system-ui,-apple-system,"Segoe UI",sans-serif; fill:#0f172a; }
+      .b     { font:400 15px system-ui,-apple-system,"Segoe UI",sans-serif; fill:#334155; }
+      .s     { font:400 13px system-ui,-apple-system,"Segoe UI",sans-serif; fill:#64748b; }
+      .title { font:700 28px system-ui,-apple-system,"Segoe UI",sans-serif; fill:#0f172a; }
+      .line  { stroke:#475569; stroke-width:2; fill:none; }
+      .dash  { stroke:#94a3b8; stroke-width:1.5; stroke-dasharray:5 5; fill:none; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="630" fill="#f8fafc"/>
+  <text class="title" x="45" y="62">Salon Booking Agent</text>
+  <text class="s" x="45" y="88">One pipeline, many salons. The LLM talks; code decides.</text>
+
+  <!-- reply loop -->
+  <path class="line" d="M1035,150 V122 H165 V146" marker-end="url(#arrow)"/>
+  <text class="s" x="560" y="114">exactly one reply per message burst</text>
+
+  <!-- top row -->
+  <rect class="box" x="45"  y="150" width="240" height="170" rx="12"/>
+  <text class="h" x="65" y="185">Customer DM</text>
+  <text class="b" x="65" y="215">Instagram · Messenger</text>
+  <text class="b" x="65" y="240">ad click → question</text>
+  <text class="s" x="65" y="295">simulator at demo stage</text>
+
+  <rect class="box" x="335" y="150" width="240" height="170" rx="12"/>
+  <text class="h" x="355" y="185">Ingest</text>
+  <text class="b" x="355" y="215">HMAC signature check</text>
+  <text class="b" x="355" y="240">store each event once</text>
+  <text class="b" x="355" y="265">acknowledge in &lt; 3 s</text>
+
+  <rect class="key" x="625" y="150" width="240" height="170" rx="12"/>
+  <text class="h" x="645" y="185">Processor</text>
+  <text class="b" x="645" y="215">4 s quiet period</text>
+  <text class="b" x="645" y="240">per-conversation lock</text>
+  <text class="b" x="645" y="265">AI agent + tools</text>
+  <text class="b" x="645" y="290">output guard</text>
+
+  <rect class="box" x="915" y="150" width="240" height="170" rx="12"/>
+  <text class="h" x="935" y="185">Sender</text>
+  <text class="b" x="935" y="215">outbox, deduplicated</text>
+  <text class="b" x="935" y="240">retries with backoff</text>
+  <text class="b" x="935" y="265">24 h window aware</text>
+
+  <path class="line" d="M285,235 H331" marker-end="url(#arrow)"/>
+  <path class="line" d="M575,235 H621" marker-end="url(#arrow)"/>
+  <path class="line" d="M865,235 H911" marker-end="url(#arrow)"/>
+
+  <!-- bottom row -->
+  <rect class="db" x="335" y="400" width="530" height="140" rx="12"/>
+  <text class="h" x="355" y="437">PostgreSQL 16 + pgvector</text>
+  <text class="b" x="355" y="467">source of truth · work queue · locks · KB vectors</text>
+  <text class="b" x="355" y="492">prices only from the services table</text>
+  <text class="b" x="355" y="517">double booking blocked by an EXCLUDE constraint</text>
+
+  <rect class="box" x="915" y="400" width="240" height="140" rx="12"/>
+  <text class="h" x="935" y="437">Staff</text>
+  <text class="b" x="935" y="467">verify deposit → confirm</text>
+  <text class="b" x="935" y="492">take over / resume bot</text>
+  <text class="s" x="935" y="520">signed one-time links</text>
+
+  <path class="dash" d="M455,320 V400"/>
+  <path class="dash" d="M745,320 V400"/>
+  <path class="dash" d="M960,320 V360 H835 V400"/>
+  <path class="line" d="M911,470 H869" marker-end="url(#arrow)"/>
+
+  <text class="s" x="45" y="595">n8n · PostgreSQL · pgvector · OpenAI · Meta Graph API · Python · Docker</text>
+</svg>

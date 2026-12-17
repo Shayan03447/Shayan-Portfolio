@@ -78,6 +78,8 @@ export interface CaseStudy {
   meta_year: string | null;
   meta_role: string | null;
   meta_duration: string | null;
+  /** Shown as "Status" in the page header, e.g. "In progress". */
+  meta_status: string | null;
   intro_headline: string | null;
   intro_paragraph: string | null;
   stat_1_num: string | null;
@@ -100,6 +102,8 @@ export interface CaseStudy {
   outcome_paragraph: string | null;
   outcome_items: string[];
   closing_image: string | null;
+  /** Title above the results block; defaults to "Results". */
+  results_label: string | null;
   results_heading: string | null;
   results_paragraph: string | null;
   results_table: ResultsTable | null;

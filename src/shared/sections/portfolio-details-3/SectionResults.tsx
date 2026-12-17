@@ -15,7 +15,7 @@ export default function SectionResults() {
                     <div className="col-12">
                         <div className="sec-3-portfolio-details-3__eyebrow d-flex align-items-center gap-2 at_fade_anim" data-fade-from="left" data-delay=".05">
                             <span className="sec-3-portfolio-details-3__plus" aria-hidden="true"></span>
-                            <h2 className="h6 fw-600 mb-0">Results</h2>
+                            <h2 className="h6 fw-600 mb-0">{cs.results_label ?? "Results"}</h2>
                         </div>
                     </div>
                 </div>

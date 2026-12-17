@@ -154,6 +154,112 @@ const DRAFTS: Draft[] = [
     related_slugs: ["rag-mlops-pipeline"],
   },
   {
+    // Public repo is a cleaned copy without client data (the original repo stays private).
+    // Source data is real customer chats, so no salon or customer names. Not built yet:
+    // always "In progress", never "live".
+    slug: "salon-booking-agent",
+    title: "Salon Booking Agent",
+    category: "ai-agents",
+    card_image: "/assets/imgs/projects/salon-booking-agent/salon-card.webp",
+    hero_portrait_image: "/assets/imgs/projects/salon-booking-agent/salon-hero.webp",
+    metric_label: "In progress",
+    tags: ["n8n", "PostgreSQL", "pgvector", "Meta Graph API"],
+    demo_url: "https://github.com/Shayan03447/salon-booking-agent",
+
+    // ── Header ──
+    eyebrow: "AI Agent · Automation · In progress",
+    client_name: "Salon Booking Agent",
+    tagline:
+      "A multi-tenant AI agent that turns Instagram and Facebook ad DMs into deposit-verified salon bookings.",
+    meta_client: "Three hair-braiding salons",
+    meta_year: "2026",
+    meta_role: "Solo: data analysis, system design, backend",
+    meta_status: "In progress (demo build)",
+
+    // ── Introduction: the problem ──
+    intro_headline: "Every ad click becomes a DM.",
+    intro_paragraph:
+      "Hair-braiding salons get most of their customers from Instagram and Facebook ads. Every ad click becomes a DM: how much for boho braids? Are you free Friday? Staff answer by hand, slowly and inconsistently. Questions sent at night wait until morning, and those customers book somewhere else.",
+    stat_1_num: "699",
+    stat_1_label: "real DM conversations (9,490 messages) analysed before designing anything",
+    stat_2_num: "85%",
+    stat_2_label: "of messages were about price, booking, or hours and location",
+    stat_3_num: "260 vs 5",
+    stat_3_label: "appointments sent a \"confirmed\" card vs those with any deposit reply",
+
+    // ── The approach ──
+    process_title: "The LLM talks; code decides.",
+    process_steps: [
+      {
+        num: "01",
+        title: "Starting from real data",
+        desc: "Python scripts parsed 699 real conversations from three salons, mined the prices and policies, and compared chats the business rated as handled well against those it rated as handled badly.",
+      },
+      {
+        num: "02",
+        title: "Code decides, not the model",
+        desc: "The AI agent handles the conversation, but prices, availability, booking status and deposit status are decided only by code or by staff. Prices come only from a structured services table; when a price is unknown, the chat goes to a human.",
+      },
+      {
+        num: "03",
+        title: "One pipeline, many salons",
+        desc: "Every salon runs through the same workflows. Each salon is a row of configuration (timezone, languages, deposit rules, business hours, locations), so onboarding a new client doesn't change any code.",
+      },
+      {
+        num: "04",
+        title: "Reserved is not confirmed",
+        desc: "A booking starts as reserved, with a hold that expires. It becomes confirmed only after staff verify the deposit through a signed one-time link.",
+      },
+      {
+        num: "05",
+        title: "Specification first",
+        desc: "A full requirements document before any workflow: success metrics (zero tolerance for invented prices, cross-salon leaks or duplicate replies), retry policy, monitoring, privacy, acceptance tests and a demo → pilot → production release plan.",
+      },
+    ],
+
+    // ── What the data showed + architecture ──
+    results_label: "Findings & architecture",
+    results_heading: "What 699 real conversations showed.",
+    results_paragraph:
+      "Every finding became a rule the system enforces in code, not just an instruction in the prompt.",
+    results_items: [
+      "85% of messages were about price, booking, or hours and location, all of which can be automated.",
+      "260 appointments were sent a \"confirmed\" card, but only 5 showed any deposit reply. That gap was the salons' biggest source of no-shows and lost revenue.",
+      "183 confirmation cards listed two addresses at once, which left customers unsure where to go.",
+    ],
+    figures: [
+      {
+        src: "/assets/imgs/projects/salon-booking-agent/architecture.svg",
+        alt: "Architecture of the salon booking agent: customer DMs pass through ingest, a processor running the AI agent, and a sender that delivers one reply, with PostgreSQL as the source of truth and staff approving deposits.",
+        caption:
+          "Architecture: customer DMs pass through ingest, a processor running the AI agent, and a sender that delivers one reply. PostgreSQL is the source of truth, and staff approve deposits.",
+      },
+    ],
+
+    // ── Engineering highlights and status ──
+    solution_heading: "Engineering highlights",
+    solution_items: [
+      "The database rules out double booking: a PostgreSQL EXCLUDE constraint on time ranges per chair stops overlapping bookings even if application code has a bug",
+      "Exactly one reply per message burst: each event is stored once, processed after a short quiet period under a per-conversation lock, and deduplicated in an outbox",
+      "Salons can't see each other's data: the salon ID comes from the verified webhook, never from model output",
+      "No silent failures: every failure ends in a visible state with an owner and an alert",
+      "Safe schema changes: a migration runner that checksums every file and uses a Postgres advisory lock",
+      "RAG for policies only: FAQs, aftercare and policies are searched per salon with pgvector; prices are kept out of the vector store",
+    ],
+    outcome_heading: "Status and next steps",
+    outcome_paragraph:
+      "Next comes a pilot with a real salon. Built with n8n, PostgreSQL 16, pgvector, OpenAI (chat + embeddings), Python (psycopg, pypdf), Docker Compose, Meta Graph API (Messenger / Instagram) and Streamlit (demo simulator).",
+    outcome_items: [
+      "Done: data analysis and the requirements document",
+      "Done: the PostgreSQL schema (9 migrations)",
+      "Done: the Dockerised n8n + Postgres stack",
+      "Done: knowledge bases for two salons",
+      "In progress: the n8n workflows (ingest, processor, sender, staff actions, sweeper)",
+      "In progress: a Streamlit simulator that plays both the customer and the salon staff, for a recorded end-to-end demo",
+    ],
+    related_slugs: ["ai-support-agent-social-dms"],
+  },
+  {
     slug: "ai-support-agent-social-dms",
     title: "AI Support Agent for Social DMs",
     category: "ai-agents",

@@ -25,6 +25,7 @@ export default function Section1() {
         { label: "Year",         value: cs.meta_year     ?? "", delay: ".2" },
         { label: "Role",         value: cs.meta_role     ?? "", delay: ".3" },
         { label: "Duration",     value: cs.meta_duration ?? "", delay: ".4" },
+        { label: "Status",       value: cs.meta_status   ?? "", delay: ".4" },
     ];
 
     return (
