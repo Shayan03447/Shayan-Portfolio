@@ -18,8 +18,8 @@ import { build, type Draft } from "./build";
 const DRAFTS: Draft[] = [
   {
     // Source: "Customer Communication & Booking Automation" analysis (PDF) plus
-    // Shayan's description of the system he built. No metrics were measured yet,
-    // so results describe what changed, without numbers. Salon names are left out.
+    // Shayan's description of the system. It is still being built (see the Salon Booking
+    // Agent project), so nothing here may say it is live or claim results. Salon names are left out.
     slug: "multi-salon-ai-assistant",
     title: "Multi-Salon AI Assistant",
     category: "ai-agents",
@@ -30,12 +30,13 @@ const DRAFTS: Draft[] = [
     tags: ["Multi-tenant", "Hybrid RAG", "n8n"],
 
     // ── Header ──
-    eyebrow: "Case study · Multi-tenant AI system",
+    eyebrow: "Case study · Multi-tenant AI system · In progress",
     client_name: "Multi-Salon AI Assistant",
     tagline:
       "One AI system that answers customer messages for every connected salon, from that salon's own information. Designed from 699 real conversations.",
     meta_client: "Salon customer service agency",
     meta_role: "Analysis, design & build",
+    meta_status: "In progress (demo build)",
 
     // ── Introduction: the challenge ──
     intro_headline: "Late replies. Missed messages. Across 17 salons.",
@@ -49,7 +50,7 @@ const DRAFTS: Draft[] = [
     stat_3_label: "asked about price",
 
     // ── Approach ──
-    process_title: "From 699 chats to a live multi-tenant system.",
+    process_title: "From 699 chats to a multi-tenant system, now being built.",
     process_steps: [
       {
         num: "01",
@@ -68,8 +69,8 @@ const DRAFTS: Draft[] = [
       },
       {
         num: "04",
-        title: "Automated the reply",
-        desc: "n8n workflows and Python services take each message from the page to a reply written with the OpenAI API, all deployed with Docker.",
+        title: "Automating the reply",
+        desc: "n8n workflows and Python services take each message from the page to a reply written with the OpenAI API, on a Dockerised stack. The workflows are being built now.",
       },
     ],
 
@@ -83,18 +84,18 @@ const DRAFTS: Draft[] = [
     // ── Solution & results ──
     solution_heading: "One system. Every salon. Its own knowledge.",
     solution_paragraph:
-      "Instead of a separate chatbot for each salon, a single multi-tenant system serves them all. Adding a salon means connecting its page and its information, not building a new bot.",
+      "Instead of a separate chatbot for each salon, a single multi-tenant system is designed to serve them all. Adding a salon means connecting its page and its information, not building a new bot.",
     solution_items: [
-      "Connects to each salon's ad page and answers incoming messages",
+      "Designed to connect to each salon's ad page and answer incoming messages",
       "Identifies the salon from the page, so every answer uses that salon's data",
       "Hybrid RAG with parent-child chunking for precise, in-context answers",
       "PostgreSQL as the knowledge store for every salon",
-      "n8n workflows and Python services, deployed with Docker",
+      "n8n workflows and Python services on a Dockerised stack",
       "OpenAI API for natural, conversational replies",
     ],
-    outcome_heading: "What changed",
+    outcome_heading: "What it is built to change",
     outcome_paragraph:
-      "Customers no longer wait for a free agent. Every message on a connected page gets an answer built from the right salon's information.",
+      "The system is still being built (demo build), so there are no live results yet. The goal: customers no longer wait for a free agent, and every message on a connected page gets an answer built from the right salon's information.",
     outcome_items: [
       "Replies sent automatically, instead of waiting in a queue",
       "Fewer late or missed messages on connected pages",
