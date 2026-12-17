@@ -2,7 +2,7 @@ import { useMemo, useState, type ReactNode } from "react";
 
 // "all" plus whatever category values a page uses (template pages: design, photography, marketing).
 export type FilterValue = string;
-export type SortValue = "latest" | "oldest" | "most-popular";
+export type SortValue = "latest" | "oldest";
 
 export type PortfolioFilterSortItem = {
     category: FilterValue;
@@ -63,10 +63,6 @@ export default function PortfolioFilterSort<T extends PortfolioFilterSortItem>({
         if (sortBy === "oldest") {
             result = [...result].reverse();
         }
-        if (sortBy === "most-popular") {
-            // Placeholder: keep order or apply custom logic later
-            result = [...result];
-        }
         return result;
     }, [items, activeFilter, sortBy, showFilterSortBar]);
 
@@ -126,9 +122,6 @@ export default function PortfolioFilterSort<T extends PortfolioFilterSortItem>({
                             </option>
                             <option className="option" value="oldest">
                                 Oldest
-                            </option>
-                            <option className="option" value="most-popular">
-                                Most Popular
                             </option>
                         </select>
                     </div>

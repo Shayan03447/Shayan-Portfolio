@@ -73,7 +73,7 @@ export default function PortfolioCard3({
                         <Link to={link} {...ext}>{title}</Link>
                     </h5>
                     <Link to={link} {...ext} className="card_case__studies-link text-white">
-                        <span className="text-white text-nowrap">{isExternal(link) ? "View on GitHub" : "View case"}</span>
+                        <span className="text-white text-nowrap">{isExternal(link) ? "View on GitHub" : "View project"}</span>
                         {PLUS_ICON}
                     </Link>
                 </div>

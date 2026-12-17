@@ -9,6 +9,7 @@ import Section5 from "@/shared/sections/portfolio-details-3/Section5";
 import Section6 from "@/shared/sections/portfolio-details-3/Section6";
 import Section7 from "@/shared/sections/portfolio-details-3/Section7";
 import Section8 from "@/shared/sections/portfolio-details-3/Section8";
+import SectionResults from "@/shared/sections/portfolio-details-3/SectionResults";
 
 // Detail page for a project (/portfolio-details-3/:slug) or a case study (/case-studies/:slug).
 export default function PortfolioDetails3Page({ kind = "project" }: { kind?: ContentKind }) {
@@ -19,6 +20,7 @@ export default function PortfolioDetails3Page({ kind = "project" }: { kind?: Con
       <Section2 />
       <Section3 />
       <Section4 />
+      <SectionResults />
       <Section5 />
       <Section6 />
       <Section7 />

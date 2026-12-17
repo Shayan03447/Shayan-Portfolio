@@ -30,6 +30,19 @@ export interface GalleryCell {
   size: "large" | "small";
 }
 
+/** A chart or figure shown in full (never cropped) in the Results block. */
+export interface Figure {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+/** A simple table shown in the Results block. */
+export interface ResultsTable {
+  columns: string[];
+  rows: string[][];
+}
+
 export interface ProcessStep {
   num: string;
   title: string;
@@ -85,6 +98,11 @@ export interface CaseStudy {
   outcome_paragraph: string | null;
   outcome_items: string[];
   closing_image: string | null;
+  results_heading: string | null;
+  results_paragraph: string | null;
+  results_table: ResultsTable | null;
+  results_items: string[];
+  figures: Figure[];
   related_slugs: string[];
   sort_order: number;
 }

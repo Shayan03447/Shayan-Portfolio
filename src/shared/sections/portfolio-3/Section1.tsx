@@ -10,11 +10,14 @@ const FILTERS: FilterOption[] = [
     { value: "ai-agents", label: "AI Agents" },
     { value: "automation", label: "Automation" },
     { value: "rag-mlops", label: "RAG & MLOps" },
+    { value: "ml-research", label: "ML Research" },
 ];
 import { getProjects, type CaseStudy } from "@/lib/content";
 
-// A project card opens its GitHub repo (demo_url); without one, its detail page.
-const projectLink = (p: CaseStudy) => p.demo_url ?? `/portfolio-details-3/${p.slug}`;
+// A project with a full write-up (intro_paragraph) opens its own page, which links to GitHub.
+// Other projects open their GitHub repo (demo_url) directly; without one, their detail page.
+const projectLink = (p: CaseStudy) =>
+    p.intro_paragraph || !p.demo_url ? `/portfolio-details-3/${p.slug}` : p.demo_url;
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 const externalProps = (href: string) => (isExternal(href) ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
