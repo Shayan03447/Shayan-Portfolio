@@ -15,7 +15,7 @@ export type LoadMoreProps = {
     onLoadMore: () => void;
 };
 
-const INITIAL_PAGE_SIZE = 4;
+const INITIAL_PAGE_SIZE = 6;
 const LOAD_MORE_SIZE = 4;
 
 export type FilterOption = { value: FilterValue; label: string };

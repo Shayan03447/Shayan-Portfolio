@@ -99,7 +99,7 @@ export default function Section1() {
                                         <div className="card_case__studies-list card_case__studies">
                                             <div className="card_case__studies-card">
                                                 <div className="card_case__studies-left">
-                                                    <span className="card_case__studies-featured-tag">Featured case</span>
+                                                    <span className="card_case__studies-featured-tag">Featured project</span>
                                                     <h4 className="card_case__studies-title">
                                                         <Link to={projectLink(featured)} {...externalProps(projectLink(featured))}>
                                                             {featured.featured_title ?? featured.title}
