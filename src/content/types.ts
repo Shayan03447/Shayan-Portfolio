@@ -60,6 +60,8 @@ export interface CaseStudy {
   metric_label: string;
   tags: string[];
   is_featured: boolean;
+  /** Shorter title for the large featured card; falls back to title. */
+  featured_title: string | null;
   featured_description: string | null;
   featured_image: string | null;
   featured_video_url: string | null;

@@ -13,6 +13,7 @@ export function build(d: Draft, i: number): CaseStudy {
     metric_label: "",
     tags: [],
     is_featured: false,
+    featured_title: null,
     featured_description: null,
     featured_image: null,
     featured_video_url: null,
