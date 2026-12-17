@@ -14,8 +14,8 @@ export default function Home5Page() {
       <Section1 />
       <Section2 />
       <Section4 />
-      <SectionCaseStudies />
       <Section6 />
+      <SectionCaseStudies />
       <Section7 />
       <Section8 />
 

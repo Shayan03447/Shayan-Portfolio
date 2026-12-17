@@ -25,6 +25,8 @@ const ARROW_CIRCLE_SVG = (
     </svg>
 );
 
+const HOME_LIMIT = 4;
+
 const FOOTER_TAGS = [
     "[ AI-powered ]",
     "[ Business-focused ]",
@@ -33,15 +35,19 @@ const FOOTER_TAGS = [
     "[ Future-ready ]",
 ];
 
-// The card's big number: the first stat that is a plain number (e.g. "699").
+// The card's big number. Uses `metric_value` + `metric_label` when set (e.g. "70+"),
+// otherwise the first stat that is a plain number (e.g. "699").
 function headlineStat(cs: CaseStudy) {
+    const parse = (num: string | null | undefined) => num?.match(/^([\d.,]+)([%+]?)$/);
+    const own = parse(cs.metric_value);
+    if (own) return { value: Number(own[1].replace(/,/g, "")), suffix: own[2], label: cs.metric_label };
     const stats = [
         { num: cs.stat_1_num, label: cs.stat_1_label },
         { num: cs.stat_2_num, label: cs.stat_2_label },
         { num: cs.stat_3_num, label: cs.stat_3_label },
     ];
     for (const s of stats) {
-        const m = s.num?.match(/^([\d.,]+)(%?)$/);
+        const m = parse(s.num);
         if (m) return { value: Number(m[1].replace(/,/g, "")), suffix: m[2], label: s.label ?? "" };
     }
     return { value: 0, suffix: "", label: cs.metric_label };
@@ -49,7 +55,8 @@ function headlineStat(cs: CaseStudy) {
 
 export default function SectionCaseStudies() {
     // Read straight from the local file so the cards exist before the scroll animations start.
-    const items = [...CASE_STUDIES].sort((a, b) => a.sort_order - b.sort_order);
+    // Home shows the first HOME_LIMIT; "All case studies" opens the full list.
+    const items = [...CASE_STUDIES].sort((a, b) => a.sort_order - b.sort_order).slice(0, HOME_LIMIT);
 
     if (!items.length) return null;
 
