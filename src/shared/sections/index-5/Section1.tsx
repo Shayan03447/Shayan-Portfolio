@@ -94,13 +94,13 @@ export default function Section1() {
                                     data-fade-from="bottom"
                                     data-ease="bounce"
                                 >
-                                    <Link className="at-btn-circle" to="/portfolio-5">
+                                    <Link className="at-btn-circle" to="/portfolio-3">
                                         {ARROW_CIRCLE_SVG}
                                     </Link>
-                                    <Link className="at-btn z-index-1" to="/portfolio-5">
+                                    <Link className="at-btn z-index-1" to="/portfolio-3">
                                         View latest Projects
                                     </Link>
-                                    <Link className="at-btn-circle" to="/portfolio-5">
+                                    <Link className="at-btn-circle" to="/portfolio-3">
                                         {ARROW_CIRCLE_SVG}
                                     </Link>
                                 </div>

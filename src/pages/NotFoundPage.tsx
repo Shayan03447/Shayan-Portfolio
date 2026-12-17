@@ -63,8 +63,8 @@ export default function NotFoundPage() {
                                 <img
                                     data-speed=".8"
                                     className="img-cover"
-                                    src="/assets/imgs/pages/img-168.webp"
-                                    alt="Amelia Courtney"
+                                    src="/assets/imgs/shayan/shayan-portrait.webp"
+                                    alt="Shayan"
                                     width={480}
                                     height={600}
                                     loading="lazy"

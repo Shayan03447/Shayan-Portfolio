@@ -95,13 +95,13 @@ export default function Section1() {
                         {loading && (
                             <p className="neutral-500">Loading posts…</p>
                         )}
-                        {!loading && displayedPosts.map((post, i) => (
+                        {!loading && displayedPosts.map((post) => (
                             <ArticleCard2
                                 key={post.slug}
                                 classList="blog-card-2-wrap scroll-move-up"
                                 categoryFilter={post.category_filter as CategoryFilter}
                                 linkPost={`/blog-details/${post.slug}`}
-                                linkAuthor="/team-details"
+                                linkAuthor="/"
                                 img={post.cover_image}
                                 category={post.category}
                                 title={post.title}

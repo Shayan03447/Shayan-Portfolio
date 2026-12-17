@@ -45,18 +45,9 @@ const TESTIMONIALS: TestimonialItem[] = [
         roleLine: "CEO\nAirBridge Devs",
         avatar: "/assets/imgs/logos/airbridge-devs.png",
         quote:
-            '"From start to finish, the transition from raw data to a production-ready API was seamless. The efficiency gains in our pipeline exceeded all expectations."',
+            '"Shayan\'s framework for cutting the cost of AI applications was practical and easy to follow. He\'s sharp, reliable and easy to work with."',
         headerFirst: false,
-        orderClass: "order-md-2 order-3",
-    },
-    {
-        name: "Elena Rossi",
-        roleLine: "Head of AI\nSynthetix Systems",
-        avatar: "/assets/imgs/template/avatar/avatar-16.webp",
-        quote:
-            '"If the pilot works, I build the full system, connect it to your tools, and keep it running and improving every month."',
-        headerFirst: true,
-        orderClass: "order-md-3 order-2",
+        orderClass: "order-2",
     },
 ];
 
@@ -88,11 +79,11 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
                         height={65}
                         className="img-cover" loading="lazy" />
                 </div>
-                <blockquote className="neutral-500 fz-font-lg fw-500 mb-3 mt-30 text-truncate-5">
+                <blockquote className="neutral-500 fz-font-lg fw-500 mb-3 mt-30">
                     {item.quote}
                 </blockquote>
                 <div className="d-flex">
-                    {[true, true, true, false, false].map((filled, i) => (
+                    {[true, true, true, true, true].map((filled, i) => (
                         <span key={i} className={filled ? "star" : ""}>
                             {STAR_SVG}
                         </span>
@@ -128,11 +119,11 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
                                     height={65}
                                     className="img-cover" loading="lazy" />
                             </div>
-                            <blockquote className="neutral-500 fz-font-lg fw-500 mb-3 mt-30 text-truncate-5">
+                            <blockquote className="neutral-500 fz-font-lg fw-500 mb-3 mt-30">
                                 {item.quote}
                             </blockquote>
                             <div className="d-flex">
-                                {[true, true, true, false, false].map((filled, i) => (
+                                {[true, true, true, true, true].map((filled, i) => (
                                     <span key={i} className={filled ? "star" : ""}>
                                         {STAR_SVG}
                                     </span>
@@ -190,12 +181,12 @@ export default function Section7() {
                     {TESTIMONIALS.map((item, i) => (
                         <div
                             key={i}
-                            className={`col-xxl-3 col-lg-4 col-md-6 col-12 ${item.orderClass}`}
+                            className={`col-lg-4 col-md-6 col-12 ${item.orderClass}`}
                         >
                             <TestimonialCard item={item} />
                         </div>
                     ))}
-                    <div className="col-xxl-3 col-md-6 order-4 d-lg-none d-xxl-block">
+                    <div className="col-lg-4 col-md-6 col-12 order-3">
                         <div className="changeless">
                             <div className="team-card">
                                 <div className="team-card-image">
@@ -210,7 +201,7 @@ export default function Section7() {
                                 </div>
                                 <div className="team-card-content">
                                     <h6 className="team-card-position fz-font-3xl fw-400 m-0 neutral-0">
-                                        Real-world experience through projects.
+                                        AI systems built for real business work.
                                     </h6>
                                 </div>
                             </div>

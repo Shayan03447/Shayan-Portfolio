@@ -1,7 +1,15 @@
+import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import RevealText from "@/shared/effects/RevealText";
 
-// About 1 Section 4 - Contact Us / Get in touch
+// Contact page - Get in touch
+
+// Messages are emailed to Shayan through FormSubmit (formsubmit.co).
+// The first message sent from the live site triggers a one-time activation email to this address.
+const CONTACT_EMAIL = "shayanali03447@gmail.com";
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+
+type FormStatus = "idle" | "sending" | "sent" | "error";
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -78,6 +86,33 @@ const OFFICES = [
 ];
 
 export default function Section4({ classList = "" }: { classList?: string }) {
+    const [status, setStatus] = useState<FormStatus>("idle");
+
+    async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+        const form = e.currentTarget;
+        const data = Object.fromEntries(new FormData(form).entries());
+        setStatus("sending");
+        try {
+            const res = await fetch(FORM_ENDPOINT, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Accept: "application/json" },
+                body: JSON.stringify({
+                    ...data,
+                    _subject: `New portfolio message from ${data.name}`,
+                    _template: "table",
+                    _captcha: "false",
+                }),
+            });
+            const json = await res.json().catch(() => ({}));
+            if (!res.ok || json.success === "false" || json.success === false) throw new Error("send failed");
+            form.reset();
+            setStatus("sent");
+        } catch {
+            setStatus("error");
+        }
+    }
+
     return (
         <section className={`sec-4-about pt-120 pb-120 ${classList}`.trim()}>
             <div className="container">
@@ -158,7 +193,9 @@ export default function Section4({ classList = "" }: { classList?: string }) {
                         </div>
                     </div>
                     <div className="col-xxl-8 col-lg-7 ms-auto pt-lg-0 pt-30">
-                        <form className="sec-4-about-form" action="#" method="post">
+                        <form className="sec-4-about-form" onSubmit={handleSubmit}>
+                            {/* Honeypot: hidden from people, filled in by spam bots */}
+                            <input type="text" name="_honey" tabIndex={-1} autoComplete="off" style={{ display: "none" }} aria-hidden="true" />
                             <div className="sec-4-about-form__field">
                                 <input
                                     type="text"
@@ -184,8 +221,7 @@ export default function Section4({ classList = "" }: { classList?: string }) {
                                     type="tel"
                                     className="sec-4-about-form__input"
                                     name="phone"
-                                    placeholder="Your phone *"
-                                    required
+                                    placeholder="Your phone (optional)"
                                     aria-label="Your phone"
                                 />
                             </div>
@@ -200,10 +236,10 @@ export default function Section4({ classList = "" }: { classList?: string }) {
                                 />
                             </div>
                             <div className="sec-4-about-form__actions">
-                                <button type="submit" className="sec-4-about-form__btn at-btn">
+                                <button type="submit" className="sec-4-about-form__btn at-btn" disabled={status === "sending"}>
                                     <span>
-                                        <span className="text-1 text-capitalize">Send Message</span>
-                                        <span className="text-2 text-capitalize">Send Message</span>
+                                        <span className="text-1 text-capitalize">{status === "sending" ? "Sending..." : "Send Message"}</span>
+                                        <span className="text-2 text-capitalize">{status === "sending" ? "Sending..." : "Send Message"}</span>
                                     </span>
                                     <i>
                                         {ARROW_SVG}
@@ -211,16 +247,19 @@ export default function Section4({ classList = "" }: { classList?: string }) {
                                     </i>
                                 </button>
                             </div>
+                            {status === "sent" && (
+                                <p className="fw-500 neutral-900 mb-2" role="status">
+                                    Thanks, your message has been sent. I&apos;ll get back to you by email.
+                                </p>
+                            )}
+                            {status === "error" && (
+                                <p className="fw-500 mb-2" role="alert" style={{ color: "#b42318" }}>
+                                    Your message couldn&apos;t be sent. Please email me directly at{" "}
+                                    <a href={`mailto:${CONTACT_EMAIL}`} className="sec-4-about-form__link">{CONTACT_EMAIL}</a>.
+                                </p>
+                            )}
                             <p className="sec-4-about-form__disclaimer">
-                                By submitting, you agree to our{" "}
-                                <Link to="#" className="sec-4-about-form__link">
-                                    Terms
-                                </Link>{" "}
-                                and{" "}
-                                <Link to="#" className="sec-4-about-form__link">
-                                    Privacy Policy
-                                </Link>
-                                .
+                                Your details are only used to reply to your message.
                             </p>
                         </form>
                     </div>

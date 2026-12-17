@@ -74,8 +74,8 @@ export default function Section6() {
                             <RevealText>Career Path & Expertise</RevealText>
                         </h3>
                         <p className="text-white fz-font-lg m-0">
-                            Tracking the evolution of intelligent systems through research, <br />
-                            architecture, and deployment.
+                            From machine learning research to AI systems running in production: <br />
+                            the roles that shaped how I build.
                         </p>
                     </div>
                     <div className="col-lg-3 ms-lg-auto d-flex justify-content-lg-end">
@@ -85,13 +85,13 @@ export default function Section6() {
                             data-fade-from="bottom"
                             data-ease="bounce"
                         >
-                            <Link className="at-btn-circle bg-neutral-700" to="/contact-1">
+                            <Link className="at-btn-circle bg-neutral-700" to="/contact-2">
                                 {ARROW_CIRCLE_SVG}
                             </Link>
-                            <Link className="at-btn z-index-1 bg-neutral-700" to="/contact-1">
+                            <Link className="at-btn z-index-1 bg-neutral-700" to="/contact-2">
                                 Book a Free Call
                             </Link>
-                            <Link className="at-btn-circle bg-neutral-700" to="/contact-1">
+                            <Link className="at-btn-circle bg-neutral-700" to="/contact-2">
                                 {ARROW_CIRCLE_SVG}
                             </Link>
                         </div>
