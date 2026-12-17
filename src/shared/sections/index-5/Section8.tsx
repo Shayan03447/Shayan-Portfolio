@@ -99,7 +99,7 @@ export default function Section8() {
                                         data-value-1="1.5"
                                         data-value-2="1"
                                         src="/assets/imgs/pages/img-113.webp"
-                                        alt="Klarus AI"
+                                        alt="What I Learned Building a RAG Support Agent for Instagram DMs"
                                         width={550}
                                         height={650} loading="lazy" />
                                     <span className="alt-portfolio-btn start-0 end-0 mx-4">
@@ -130,7 +130,7 @@ export default function Section8() {
                                                 <img
                                                     src={post.img}
                                                     className="blog-card__img"
-                                                    alt="Klarus AI"
+                                                    alt={post.title}
                                                     width={500}
                                                     height={300} loading="lazy" />
                                             </span>

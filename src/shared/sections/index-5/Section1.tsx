@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-// Home 5 Section 1 - Hero (AI Engineer / Klarus AI Nova)
+// Home 5 Section 1 - Hero
 
 const ARROW_CIRCLE_SVG = (
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" viewBox="0 0 16 15" fill="none">
@@ -57,7 +57,7 @@ export default function Section1() {
                                 </p>
                                 <img
                                     src="/assets/imgs/pages/img-102.webp"
-                                    alt="Klarus AI"
+                                    alt=""
                                     width={214}
                                     height={138}
                                     style={{ width: "auto", height: "auto" }} loading="lazy" />

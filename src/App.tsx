@@ -182,7 +182,7 @@ export default function App() {
       <Route element={<MainLayout headerStyle={1} footerStyle={1} />}>
         <Route path="/index-16" element={<Home16Page />} />
       </Route>
-      <Route element={<MainLayout headerStyle={2} footerStyle={2} />}>
+      <Route element={<MainLayout headerStyle={5} footerStyle={5} />}>
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

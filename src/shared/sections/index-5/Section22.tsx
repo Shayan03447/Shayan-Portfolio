@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import RevealText from "@/shared/effects/RevealText";
 
-// Home 5 Section 2 - Why Klarus AI / Portfolio area
+// Home 5 Section 2 - Why work with me
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -229,7 +229,7 @@ export default function Section2() {
                                         <div className="p-absolute bottom-0 end-0">
                                             <img
                                                 src="/assets/imgs/pages/img-105.webp"
-                                                alt="Klarus AI"
+                                                alt=""
                                                 width={447}
                                                 height={103}
                                                 className="at_fade_anim"

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-// Footer 5 - Klarus AI Nova (light style with grid background)
+// Footer 5 - Shayan (light style with grid background)
 
 const QUICK_LINKS_1 = [
     { label: "Home", href: "/" },
