@@ -60,27 +60,27 @@ export default function PortfolioCard4({
                         <img src={img} alt={alt} width={600} height={400} loading="lazy" />
                     </CardLink>
                     <div className="card_case__studies-metric-overlay">
-                        <h4 className="card_case__studies-metric-value">
+                        <div className="h4 as-heading card_case__studies-metric-value">
                             <OdometerCounter
                                 count={metricValue}
                                 prefix={metricPrefix}
                                 suffix={metricSuffix}
                             />
-                        </h4>
+                        </div>
                         <span className="card_case__studies-metric-label">{metricLabel}</span>
                     </div>
                     <div className="card_case__studies-tags-overlay">
                         {tags.map((tag, j) => (
-                            <CardLink key={j} href={/^https?:\/\//.test(href) ? href : "#"} className="card_case__studies-tag">
+                            <span key={j} className="card_case__studies-tag">
                                 {tag}
-                            </CardLink>
+                            </span>
                         ))}
                     </div>
                 </div>
                 <div className="card_case__studies-footer mt-10 bg-neutral-0">
-                    <h5 className="card_case__studies-footer-title neutral-900">
+                    <h3 className="h5 card_case__studies-footer-title neutral-900">
                         <CardLink href={href}>{title}</CardLink>
-                    </h5>
+                    </h3>
                     <CardLink href={href} className="card_case__studies-link neutral-900">
                         <span className="neutral-900"> {linkText}</span>
                         {PLUS_ICON}

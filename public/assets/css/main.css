@@ -37156,3 +37156,30 @@ body.at-magic-cursor #magic-cursor {
 .card_case__studies-metric-overlay {
   background: rgba(0, 0, 0, 0.6);
 }
+
+/*----------------------------------------*/
+/*  Accessibility: heading look without heading meaning
+/*  For numbers, contact lines and decoration that used h1-h6 only for size.
+/*  Pair with .h1-.h6 for the size (those classes already follow the breakpoints).
+/*----------------------------------------*/
+:where(.as-heading) {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--at-neutral-900);
+  font-family: var(--at-ff-body);
+  transition: color 0.3s ease-out;
+}
+/* Project tags are labels, not links: no hover affordance. */
+span.card_case__studies-tag {
+  cursor: default;
+}
+span.card_case__studies-tag:hover {
+  background: transparent;
+  border-color: rgba(223, 223, 223, 0.5);
+}
+.card_case__studies-tags-overlay span.card_case__studies-tag:hover {
+  background: rgba(20, 20, 20, 0.55);
+  border-color: rgba(255, 255, 255, 0.3);
+}

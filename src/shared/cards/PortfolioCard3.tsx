@@ -50,28 +50,28 @@ export default function PortfolioCard3({
                     </Link>
                     <div className="card_case__studies-metric-overlay">
                         {metricValue !== "" && (
-                            <h4 className="card_case__studies-metric-value mb-0">
+                            <div className="h4 as-heading card_case__studies-metric-value mb-0">
                                 <OdometerCounter
                                     count={Number(metricValue) || 0}
                                     prefix={metricPrefix}
                                     suffix="%"
                                 />
-                            </h4>
+                            </div>
                         )}
                         <span className="card_case__studies-metric-label">{metricLabel}</span>
                     </div>
                     <div className="card_case__studies-tags-overlay">
                         {tags.map((tag) => (
-                            <Link key={tag} to="#" className="card_case__studies-tag">
+                            <span key={tag} className="card_case__studies-tag">
                                 {tag}
-                            </Link>
+                            </span>
                         ))}
                     </div>
                 </div>
                 <div className="card_case__studies-footer mt-10">
-                    <h5 className="card_case__studies-footer-title">
+                    <h3 className="h5 card_case__studies-footer-title">
                         <Link to={link} {...ext}>{title}</Link>
-                    </h5>
+                    </h3>
                     <Link to={link} {...ext} className="card_case__studies-link text-white">
                         <span className="text-white text-nowrap">{isExternal(link) ? "View on GitHub" : "View project"}</span>
                         {PLUS_ICON}

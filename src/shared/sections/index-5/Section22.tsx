@@ -111,9 +111,9 @@ export default function Section2() {
                                             className="sec-2-home-5__hero-img" loading="lazy" />
                                         <div className="sec-2-home-5__hero-overlay p-absolute top-0 left-0 w-100 h-100 d-flex flex-column justify-content-between p-4">
                                             <div className="d-flex justify-content-between align-items-start">
-                                                <h6 className="sec-2-home-5__hero-title text-white fw-bold mb-0">
+                                                <p className="h6 as-heading sec-2-home-5__hero-title text-white fw-bold mb-0">
                                                     AI that does real work <br /> in your business.
-                                                </h6>
+                                                </p>
                                             </div>
                                             <div className="d-flex justify-content-between align-items-end flex-wrap gap-2">
                                                 <span className="text-white fz-font-body">
@@ -121,7 +121,7 @@ export default function Section2() {
                                                 </span>
                                                 <Link
                                                     className="at-btn bg-neutral-0 changeless text-dark py-2 px-3 fz-font-body"
-                                                    to="#"
+                                                    to="/contact-2"
                                                 >
                                                     <span>
                                                         <span className="text-1">Let&apos;s build</span>
@@ -182,7 +182,7 @@ export default function Section2() {
                                         <div className="sec-2-home-5__product-img-wrap p-absolute bottom-0 end-0 d-none d-lg-block">
                                             <img
                                                 src="/assets/imgs/pages/img-104.webp"
-                                                alt="Product"
+                                                alt=""
                                                 width={365}
                                                 height={210}
                                                 className="sec-2-home-5__product-img at_fade_anim"
@@ -235,7 +235,7 @@ export default function Section2() {
                                                 <div className="img">
                                                     <img
                                                         src="/assets/imgs/pages/img-106.webp"
-                                                        alt="Product"
+                                                        alt=""
                                                         width={242}
                                                         height={248}
                                                         className="sec-2-home-5__thumb-img at_fade_anim"

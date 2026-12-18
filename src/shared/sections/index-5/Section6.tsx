@@ -85,13 +85,13 @@ export default function Section6() {
                             data-fade-from="bottom"
                             data-ease="bounce"
                         >
-                            <Link className="at-btn-circle bg-neutral-700" to="/contact-2">
+                            <Link className="at-btn-circle bg-neutral-700" to="/contact-2" tabIndex={-1} aria-hidden="true">
                                 {ARROW_CIRCLE_SVG}
                             </Link>
                             <Link className="at-btn z-index-1 bg-neutral-700" to="/contact-2">
                                 Book a Free Call
                             </Link>
-                            <Link className="at-btn-circle bg-neutral-700" to="/contact-2">
+                            <Link className="at-btn-circle bg-neutral-700" to="/contact-2" tabIndex={-1} aria-hidden="true">
                                 {ARROW_CIRCLE_SVG}
                             </Link>
                         </div>
@@ -101,7 +101,7 @@ export default function Section6() {
                 <div className="row g-4">
                     <div className="col-xxl-4 col-lg-5">
                         <div className="alt-portfolio-item mb-30 at-hover-item">
-                            <Link to="#" className="alt-portfolio-thumb mb-15 p-relative fix d-block">
+                            <Link to="/contact-2" className="alt-portfolio-thumb mb-15 p-relative fix d-block">
                                 <img
                                     className="w-100 scale-img-from-to"
                                     data-value-1="1.5"
@@ -125,11 +125,11 @@ export default function Section6() {
                                 </div>
                             </Link>
                             <div className="alt-portfolio-content d-flex justify-content-between align-items-center bg-neutral-700">
-                                <h5 className="alt-portfolio-title mb-0">
-                                    <Link to="#" className="common-underline text-white">
+                                <h3 className="h5 alt-portfolio-title mb-0">
+                                    <Link to="/contact-2" className="common-underline text-white">
                                         Shayan
                                     </Link>
-                                </h5>
+                                </h3>
                                 <span className="alt-portfolio-plus text-white">{PLUS_ICON}</span>
                             </div>
                         </div>
@@ -146,9 +146,9 @@ export default function Section6() {
                                         </h6>
                                         <p className="journey-list__desc">{item.desc}</p>
                                     </div>
-                                    <Link to="#" className="journey-list__link" aria-label="View details">
+                                    <span className="journey-list__link" aria-hidden="true">
                                         {ARROW_SVG}
-                                    </Link>
+                                    </span>
                                 </li>
                             ))}
                         </ul>

@@ -66,20 +66,20 @@ export default function Footer5() {
                     <div className="row g-4">
                         <div className="col-12">
                             <div className="d-flex justify-content-between">
-                                <h6 className="fw-600">
+                                <div className="h6 as-heading fw-600">
                                     <a href="tel:+923158727970" className="text-decoration-none">
                                         +923158727970
                                     </a>
-                                </h6>
+                                </div>
                                 <span className="at-footer-copyright neutral-900 opacity-100">Shayan © 2026</span>
                             </div>
                         </div>
                         <div className="col-xxl-3 col-lg-5 col-md-6">
-                            <h6 className="fw-600">
+                            <div className="h6 as-heading fw-600">
                                 <span className="fz-font-lg fw-500">
                                     Lahore, Pakistan. Remote worldwide.
                                 </span>
-                            </h6>
+                            </div>
                         </div>
                         <div className="col-xxl-3 col-lg-5 col-md-6 d-flex flex-column justify-content-between p-relative z-3">
                             <div className="at-footer-widget alt-footer-link-item-wrap row">
@@ -113,9 +113,9 @@ export default function Footer5() {
                     <div className="at-footer-copyright-area pt-40">
                         <div className="row">
                             <div className="col-12">
-                                <h1 className="d-flex align-items-end justify-content-center lh-1 fz-200 mb-0 text-nowrap">
+                                <div className="h1 as-heading d-flex align-items-end justify-content-center lh-1 fz-200 mb-0 text-nowrap" aria-hidden="true">
                                     Shayan
-                                </h1>
+                                </div>
                             </div>
                             <div className="col-12">
                                 <div

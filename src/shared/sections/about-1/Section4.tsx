@@ -9,7 +9,10 @@ import RevealText from "@/shared/effects/RevealText";
 const CONTACT_EMAIL = "shayanali03447@gmail.com";
 const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
-type FormStatus = "idle" | "sending" | "sent" | "error";
+type FormStatus = "idle" | "sending" | "sent" | "error" | "offline" | "timeout" | "invalid";
+
+// Give up on a stuck request after this long, so the button never spins forever.
+const SEND_TIMEOUT_MS = 15000;
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -87,12 +90,33 @@ const OFFICES = [
 
 export default function Section4({ classList = "" }: { classList?: string }) {
     const [status, setStatus] = useState<FormStatus>("idle");
+    const [invalidField, setInvalidField] = useState<"" | "name" | "message">("");
 
     async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
+        if (status === "sending") return; // no double sends
         const form = e.currentTarget;
-        const data = Object.fromEntries(new FormData(form).entries());
+        // Trim everything: "required" alone lets a message of only spaces through.
+        const data = Object.fromEntries(
+            Array.from(new FormData(form).entries(), ([key, value]) => [key, String(value).trim()]),
+        );
+
+        const blank = !data.name ? "name" : !data.message ? "message" : "";
+        setInvalidField("");
+        if (blank) {
+            setInvalidField(blank);
+            setStatus("invalid");
+            (form.elements.namedItem(blank) as HTMLElement | null)?.focus();
+            return;
+        }
+        if (!navigator.onLine) {
+            setStatus("offline");
+            return;
+        }
+
         setStatus("sending");
+        const controller = new AbortController();
+        const timer = window.setTimeout(() => controller.abort(), SEND_TIMEOUT_MS);
         try {
             const res = await fetch(FORM_ENDPOINT, {
                 method: "POST",
@@ -103,13 +127,19 @@ export default function Section4({ classList = "" }: { classList?: string }) {
                     _template: "table",
                     _captcha: "false",
                 }),
+                signal: controller.signal,
             });
             const json = await res.json().catch(() => ({}));
             if (!res.ok || json.success === "false" || json.success === false) throw new Error("send failed");
             form.reset();
             setStatus("sent");
         } catch {
-            setStatus("error");
+            // The typed message stays in the form in every failure case.
+            if (controller.signal.aborted) setStatus("timeout");
+            else if (!navigator.onLine) setStatus("offline");
+            else setStatus("error");
+        } finally {
+            window.clearTimeout(timer);
         }
     }
 
@@ -203,7 +233,11 @@ export default function Section4({ classList = "" }: { classList?: string }) {
                                     name="name"
                                     placeholder="Your name *"
                                     required
+                                    maxLength={100}
+                                    autoComplete="name"
                                     aria-label="Your name"
+                                    aria-invalid={invalidField === "name" || undefined}
+                                    aria-describedby={invalidField === "name" ? "contact-form-feedback" : undefined}
                                 />
                             </div>
                             <div className="sec-4-about-form__field">
@@ -213,6 +247,8 @@ export default function Section4({ classList = "" }: { classList?: string }) {
                                     name="email"
                                     placeholder="Your email *"
                                     required
+                                    maxLength={254}
+                                    autoComplete="email"
                                     aria-label="Your email"
                                 />
                             </div>
@@ -222,6 +258,8 @@ export default function Section4({ classList = "" }: { classList?: string }) {
                                     className="sec-4-about-form__input"
                                     name="phone"
                                     placeholder="Your phone (optional)"
+                                    maxLength={30}
+                                    autoComplete="tel"
                                     aria-label="Your phone"
                                 />
                             </div>
@@ -232,7 +270,10 @@ export default function Section4({ classList = "" }: { classList?: string }) {
                                     placeholder="Your message *"
                                     rows={5}
                                     required
+                                    maxLength={5000}
                                     aria-label="Your message"
+                                    aria-invalid={invalidField === "message" || undefined}
+                                    aria-describedby={invalidField === "message" ? "contact-form-feedback" : undefined}
                                 />
                             </div>
                             <div className="sec-4-about-form__actions">
@@ -252,10 +293,18 @@ export default function Section4({ classList = "" }: { classList?: string }) {
                                     Thanks, your message has been sent. I&apos;ll get back to you by email.
                                 </p>
                             )}
-                            {status === "error" && (
-                                <p className="fw-500 mb-2" role="alert" style={{ color: "#b42318" }}>
-                                    Your message couldn&apos;t be sent. Please email me directly at{" "}
-                                    <a href={`mailto:${CONTACT_EMAIL}`} className="sec-4-about-form__link">{CONTACT_EMAIL}</a>.
+                            {(status === "error" || status === "offline" || status === "timeout" || status === "invalid") && (
+                                <p id="contact-form-feedback" className="fw-500 mb-2" role="alert" style={{ color: "#b42318" }}>
+                                    {status === "invalid" && (invalidField === "name" ? "Please add your name." : "Please write a short message.")}
+                                    {status === "offline" && "You seem to be offline. Your message is still here: send it again once you’re connected."}
+                                    {status === "timeout" && "Sending is taking too long. Your message is still here: try again, or email me directly."}
+                                    {status === "error" && "Your message couldn’t be sent. Your text is still here: try again, or email me directly."}
+                                    {status !== "invalid" && (
+                                        <>
+                                            {" "}
+                                            <a href={`mailto:${CONTACT_EMAIL}`} className="sec-4-about-form__link">{CONTACT_EMAIL}</a>
+                                        </>
+                                    )}
                                 </p>
                             )}
                             <p className="sec-4-about-form__disclaimer">

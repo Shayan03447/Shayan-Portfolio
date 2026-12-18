@@ -54,10 +54,10 @@ const TESTIMONIALS: TestimonialItem[] = [
 function TestimonialCard({ item }: { item: TestimonialItem }) {
     const headerBlock = (
         <div className="bg-neutral-0 rounded-4 px-5 py-3">
-            <h6 className="d-flex justify-content-between align-items-center mb-0">
+            <h3 className="h6 d-flex justify-content-between align-items-center mb-0">
                 <span>{item.name}</span>
-                <span>+</span>
-            </h6>
+                <span aria-hidden="true">+</span>
+            </h3>
         </div>
     );
     const bodyBlock = (
@@ -160,16 +160,16 @@ export default function Section7() {
                     </div>
                     <div className="col-xxl-5 col-md-8 ms-xxl-auto">
                         <div className="d-flex align-items-center gap-5 justify-content-xxl-end">
-                            <h6 className="fw-600">
+                            <div className="h6 as-heading fw-600">
                                 Lahore, Pakistan.
-                            </h6>
+                            </div>
                             <div>
-                                <h6 className="fw-600">
+                                <div className="h6 as-heading fw-600">
                                     <a href="tel:+923158727970">+923158727970</a>
-                                </h6>
-                                <h6 className="fw-600">
+                                </div>
+                                <div className="h6 as-heading fw-600">
                                     <a href="mailto:shayanali03447@gmail.com">shayanali03447@gmail.com</a>
-                                </h6>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -200,9 +200,9 @@ export default function Section7() {
                                     </div>
                                 </div>
                                 <div className="team-card-content">
-                                    <h6 className="team-card-position fz-font-3xl fw-400 m-0 neutral-0">
+                                    <p className="h6 as-heading team-card-position fz-font-3xl fw-400 m-0 neutral-0">
                                         AI systems built for real business work.
-                                    </h6>
+                                    </p>
                                 </div>
                             </div>
                         </div>

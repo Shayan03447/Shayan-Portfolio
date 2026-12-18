@@ -108,18 +108,18 @@ export default function Section1() {
                                                     <p className="card_case__studies-desc">{featured.featured_description}</p>
                                                     <div className="card_case__studies-metrics">
                                                         <div className="card_case__studies-metric">
-                                                            {featured.metric_value !== "" && <h4 className="card_case__studies-metric-value mb-0">
+                                                            {featured.metric_value !== "" && <div className="h4 as-heading card_case__studies-metric-value mb-0">
                                                                 <OdometerCounter count={Number(featured.metric_value) || 0} prefix={featured.metric_prefix} suffix="%" />
-                                                            </h4>}
+                                                            </div>}
                                                             <span className="card_case__studies-metric-label">{featured.metric_label}</span>
                                                         </div>
                                                         {featured.featured_metric_2_value && (
                                                             <>
                                                                 <div className="card_case__studies-metric-divider" />
                                                                 <div className="card_case__studies-metric">
-                                                                    <h4 className="card_case__studies-metric-value mb-0">
+                                                                    <div className="h4 as-heading card_case__studies-metric-value mb-0">
                                                                         <OdometerCounter count={Number(featured.featured_metric_2_value) || 0} prefix={featured.featured_metric_2_prefix ?? ""} suffix="%" />
-                                                                    </h4>
+                                                                    </div>
                                                                     <span className="card_case__studies-metric-label">{featured.featured_metric_2_label}</span>
                                                                 </div>
                                                             </>
@@ -128,7 +128,7 @@ export default function Section1() {
                                                     <div className="d-flex align-items-end justify-content-between mt-auto">
                                                         <div className="card_case__studies-tags">
                                                             {(featured.featured_tags.length ? featured.featured_tags : featured.tags).map((tag) => (
-                                                                <Link key={tag} to="#" className="card_case__studies-tag">{tag}</Link>
+                                                                <span key={tag} className="card_case__studies-tag">{tag}</span>
                                                             ))}
                                                         </div>
                                                         <Link to={projectLink(featured)} {...externalProps(projectLink(featured))} className="card_case__studies-link text-white">
