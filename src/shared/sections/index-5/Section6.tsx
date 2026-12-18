@@ -31,25 +31,25 @@ const JOURNEY_ITEMS = [
     {
         date: "May 2026 – Present",
         title: "AI Automation Engineer",
-        company: "[Atrium Solutions]",
+        company: "Atrium Solutions",
         desc: "Audited business departments and built AI systems for them: a RAG support agent that answers Instagram and Facebook messages, an AI sales agent that collects leads and audits websites and SEO, and an email outreach system.",
     },
     {
         date: "October 2025 – September 2026",
         title: "Associate AI Engineer",
-        company: "[AirBridge Devs]",
-        desc: "Designing and shipping AI agents for brand-influencer matching, content generation and financial data labeling using LangGraph, CrewAI and Google ADK.",
+        company: "AirBridge Devs",
+        desc: "Designed and shipped AI agents for brand-influencer matching, content generation and financial data labeling using LangGraph, CrewAI and Google ADK.",
     },
     {
         date: "June 2025 – September 2025",
         title: "Generative AI Intern",
-        company: "[CodeAlpha]",
+        company: "CodeAlpha",
         desc: "Engineered an end-to-end RAG pipeline for document Q&A (LangChain, Hugging Face), with a Streamlit upload interface and Docker deployment.",
     },
     {
         date: "March 2025 – June 2025",
         title: "Machine Learning Intern",
-        company: "[Arch Technologies]",
+        company: "Arch Technologies",
         desc: "Built reproducible ML pipelines with DVC, AWS S3 and GitHub Actions CI/CD, with versioned data and tracked experiments for classification and regression models.",
     },
 ];
@@ -141,7 +141,7 @@ export default function Section6() {
                                     <span className="journey-list__date">{item.date}</span>
                                     <div className="journey-list__body">
                                         <h6 className="journey-list__title neutral-0">
-                                            {item.title}{" "}
+                                            {item.title}{" · "}
                                             <span className="journey-list__company">{item.company}</span>
                                         </h6>
                                         <p className="journey-list__desc">{item.desc}</p>

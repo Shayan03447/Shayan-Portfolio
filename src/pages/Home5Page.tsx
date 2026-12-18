@@ -5,7 +5,6 @@ import Section4 from "@/shared/sections/index-5/Section4";
 import SectionCaseStudies from "@/shared/sections/index-5/SectionCaseStudies";
 import Section6 from "@/shared/sections/index-5/Section6";
 import Section7 from "@/shared/sections/index-5/Section7";
-import Section8 from "@/shared/sections/index-5/Section8";
 
 export default function Home5Page() {
   return (
@@ -15,10 +14,9 @@ export default function Home5Page() {
       <Section2 />
       <Section4 />
       <Section6 />
-      <SectionCaseStudies />
       <Section7 />
-      <Section8 />
-
+      {/* Case studies close the page, where the blog section used to be. */}
+      <SectionCaseStudies />
     </>
   );
 }

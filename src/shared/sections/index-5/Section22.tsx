@@ -21,15 +21,6 @@ const ARROW_BTN_SVG = (
     </svg>
 );
 
-const STAR_SVG = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="17" viewBox="0 0 18 17" fill="none">
-        <path
-            d="M8.55696 13.6975L12.707 16.2075C13.467 16.6675 14.397 15.9875 14.197 15.1275L13.097 10.4075L16.767 7.2275C17.437 6.6475 17.077 5.5475 16.197 5.4775L11.367 5.0675L9.47696 0.6075C9.13696 -0.2025 7.97696 -0.2025 7.63696 0.6075L5.74696 5.0575L0.916957 5.4675C0.0369575 5.5375 -0.323043 6.6375 0.346957 7.2175L4.01696 10.3975L2.91696 15.1175C2.71696 15.9775 3.64696 16.6575 4.40696 16.1975L8.55696 13.6975Z"
-            fill="currentColor"
-        />
-    </svg>
-);
-
 const QUOTE_ICON_SVG = (
     <svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" viewBox="0 0 27 27" fill="none">
         <path
@@ -58,14 +49,17 @@ const HERO_LIST_ITEMS = [
     "Testing, deployment & monitoring",
 ];
 
+// Tools backed by Shayan's public GitHub repos (checked Dec 2026), strongest first.
 const SKILLS_LIST_ITEMS = [
-    { label: "AI agents", tools: "LangChain, LangGraph, CrewAI, Google ADK" },
-    { label: "LLM & RAG", tools: "LLM APIs, Hugging Face, vector databases" },
-    { label: "Automation", tools: "n8n, REST APIs, webhooks" },
-    { label: "Backend & frontend", tools: "Python, FastAPI, Node.js, Next.js, Streamlit" },
-    { label: "Databases", tools: "PostgreSQL, MongoDB" },
-    { label: "MLOps & deployment", tools: "Docker, GitHub Actions, DVC, Arize AI, AWS, GCP" },
+    { label: "AI agents", tools: "LangGraph, LangChain, CrewAI, Google ADK, Pydantic" },
+    { label: "LLMs & RAG", tools: "OpenAI, Groq, Hugging Face, pgvector, Chroma, FAISS" },
+    { label: "Voice AI", tools: "Twilio, Whisper, Deepgram, ElevenLabs" },
+    { label: "Automation", tools: "n8n, Meta Graph API, webhooks, Playwright" },
+    { label: "Backend & UI", tools: "Python, FastAPI, Streamlit, React, Next.js" },
+    { label: "Data & ML", tools: "PyTorch, scikit-learn, pandas, PostgreSQL, Redis" },
+    { label: "LLMOps & MLOps", tools: "Arize Phoenix, LangSmith, Docker, GitHub Actions, DVC, AWS" },
 ];
+
 const FOOTER_TAGS = [
     "[ AI-powered ]",
     "[ Business-focused ]",
@@ -123,7 +117,7 @@ export default function Section2() {
                                             </div>
                                             <div className="d-flex justify-content-between align-items-end flex-wrap gap-2">
                                                 <span className="text-white fz-font-body">
-                                                    2+ years <br /> building AI products
+                                                    Building AI systems <br /> since 2025
                                                 </span>
                                                 <Link
                                                     className="at-btn bg-neutral-0 changeless text-dark py-2 px-3 fz-font-body"
@@ -157,36 +151,35 @@ export default function Section2() {
                             <div className="col-xxl-4 col-lg-6">
                                 <div className="sec-2-home-5__col">
                                     <div className="sec-2-home-5__card sec-2-home-5__card--testimonial p-relative rounded-4 bg-neutral-0 p-4 p-md-5 fix">
-                                        <div className="d-flex align-items-center gap-3 mb-3">
-                                            <div className="sec-2-home-5__avatar rounded-3 overflow-hidden flex-shrink-0">
+                                        {/* Excerpt of Arch Technologies' internship review: their words, cut with an ellipsis only. No star rating: none was given. */}
+                                        <span className="neutral-500 small text-uppercase d-block mb-3">Internship review</span>
+                                        <blockquote className="neutral-900 fz-font-md fw-500 lh-base mb-4">
+                                            &ldquo;Shayan Ali successfully designed and implemented an end-to-end MLOps
+                                            pipeline&hellip; turning a complex machine learning workflow into a structured
+                                            and reproducible solution.&rdquo;
+                                        </blockquote>
+                                        <div className="d-flex flex-wrap gap-2 mb-4">
+                                            {["MLflow", "DVC", "Docker", "AWS"].map((t) => (
+                                                <span key={t} className="border rounded-pill px-3 py-1 small neutral-700">{t}</span>
+                                            ))}
+                                        </div>
+                                        <div className="d-flex align-items-center gap-3 pt-3 border-top">
+                                            <div className="rounded-3 overflow-hidden flex-shrink-0 border bg-white" style={{ width: 44, height: 44 }}>
                                                 <img
-                                                    src="/assets/imgs/logos/airbridge-devs.png"
-                                                    alt="AirBridge Devs logo"
-                                                    width={56}
-                                                    height={56}
+                                                    src="/assets/imgs/logos/arch-technologies.png"
+                                                    alt="Arch Technologies logo"
+                                                    width={44}
+                                                    height={44}
                                                     className="img-cover" loading="lazy" />
                                             </div>
                                             <div>
-                                                <h6 className="fw-600 neutral-900 fz-font-md mb-0">Muhammad Ali Raza</h6>
-                                                <span className="neutral-500 small fz-font-label">CEO, AIRBRIDGE</span>
+                                                <span className="d-block fw-600 neutral-900 lh-sm">Arch Technologies</span>
+                                                <span className="d-block neutral-500 small lh-sm">Machine Learning Internship · 2025</span>
                                             </div>
                                         </div>
-                                        <div className="sec-2-home-5__stars mb-3">
-                                            {[true, true, true, true, true].map((filled, i) => (
-                                                <span
-                                                    key={i}
-                                                    className={`sec-2-home-5__star ${filled ? "sec-2-home-5__star--filled" : ""}`}
-                                                >
-                                                    {STAR_SVG}
-                                                </span>
-                                            ))}
-                                        </div>
-                                        <blockquote className="neutral-900 fz-font-lg fw-500 mb-4">
-                                            &quot;Shayan&apos;s framework for cutting the cost of AI applications was practical
-                                            and easy to follow. He&apos;s sharp, reliable and easy to work with.&quot;
-                                        </blockquote>
-                                        <span className="neutral-500 small d-block mt-4 pb-145">[Since 2025]</span>
-                                        <div className="sec-2-home-5__product-img-wrap p-absolute bottom-0 end-0">
+                                        {/* Room for the product picture, which only shows on large screens */}
+                                        <div className="d-none d-lg-block" style={{ height: 145 }} />
+                                        <div className="sec-2-home-5__product-img-wrap p-absolute bottom-0 end-0 d-none d-lg-block">
                                             <img
                                                 src="/assets/imgs/pages/img-104.webp"
                                                 alt="Product"

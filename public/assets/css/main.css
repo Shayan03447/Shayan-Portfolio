@@ -37134,3 +37134,25 @@ body.at-magic-cursor #magic-cursor {
   border-radius: 16px;
 }
 /*# sourceMappingURL=main.css.map */
+
+/*----------------------------------------*/
+/*  Performance: no live blur while scrolling
+/*  ScrollSmoother moves the whole page on every frame, so each backdrop-filter
+/*  was re-blurred 60 times a second (47 of them on Home). A tinted background
+/*  gives nearly the same look at no cost.
+/*----------------------------------------*/
+.px-blur-bottom {
+  display: none;
+}
+.card_case__studies-tag,
+.card_case__studies-metric-overlay,
+.team-card-content {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.card_case__studies-tags-overlay .card_case__studies-tag {
+  background: rgba(20, 20, 20, 0.55);
+}
+.card_case__studies-metric-overlay {
+  background: rgba(0, 0, 0, 0.6);
+}

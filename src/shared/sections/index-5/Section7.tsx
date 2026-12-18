@@ -36,7 +36,7 @@ const TESTIMONIALS: TestimonialItem[] = [
         roleLine: "CTO\nAtrium Solutions",
         avatar: "/assets/imgs/logos/atrium-solutions.png",
         quote:
-            '"Shayan is the kind of engineer you can hand a business problem, not just a ticket. He built our support and sales agents end to end, made sound architecture choices, and kept them stable in daily production use."',
+            '"Shayan takes ownership of the business problem, not just the task. He built our AI support and sales agents end to end, made sound architecture decisions, and keeps them running reliably in daily use."',
         headerFirst: true,
         orderClass: "order-1",
     },

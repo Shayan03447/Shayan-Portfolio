@@ -4,7 +4,7 @@ import PortfolioCard4 from "@/shared/cards/PortfolioCard4";
 import { detailPath, type CaseStudy } from "@/lib/content";
 import { CASE_STUDIES } from "@/content/caseStudies";
 
-// Home 5 - Case studies (below "Selected work"). Cards come from src/content/caseStudies.ts
+// Home 5 - Case studies (last section, after the testimonials). Cards come from src/content/caseStudies.ts
 // and open the full case study page.
 
 const ARROW_SVG = (
