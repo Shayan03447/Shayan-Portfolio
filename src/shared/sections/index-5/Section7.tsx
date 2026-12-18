@@ -11,15 +11,6 @@ const ARROW_SVG = (
     </svg>
 );
 
-const STAR_SVG = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="17" viewBox="0 0 18 17" fill="none">
-        <path
-            d="M8.55696 13.6975L12.707 16.2075C13.467 16.6675 14.397 15.9875 14.197 15.1275L13.097 10.4075L16.767 7.2275C17.437 6.6475 17.077 5.5475 16.197 5.4775L11.367 5.0675L9.47696 0.6075C9.13696 -0.2025 7.97696 -0.2025 7.63696 0.6075L5.74696 5.0575L0.916957 5.4675C0.0369575 5.5375 -0.323043 6.6375 0.346957 7.2175L4.01696 10.3975L2.91696 15.1175C2.71696 15.9775 3.64696 16.6575 4.40696 16.1975L8.55696 13.6975Z"
-            fill="currentColor"
-        />
-    </svg>
-);
-
 type TestimonialItem = {
     name: string;
     roleLine: string;
@@ -77,16 +68,9 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
                         height={65}
                         className="img-cover" loading="lazy" />
                 </div>
-                <blockquote className="neutral-500 fz-font-lg fw-500 mb-3 mt-30">
+                <blockquote className="neutral-500 fz-font-lg fw-500 mb-0 mt-30">
                     {item.quote}
                 </blockquote>
-                <div className="d-flex">
-                    {[true, true, true, true, true].map((filled, i) => (
-                        <span key={i} className={filled ? "star" : ""}>
-                            {STAR_SVG}
-                        </span>
-                    ))}
-                </div>
             </div>
         </div>
     );
@@ -115,16 +99,9 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
                                     height={65}
                                     className="img-cover" loading="lazy" />
                             </div>
-                            <blockquote className="neutral-500 fz-font-lg fw-500 mb-3 mt-30">
+                            <blockquote className="neutral-500 fz-font-lg fw-500 mb-0 mt-30">
                                 {item.quote}
                             </blockquote>
-                            <div className="d-flex">
-                                {[true, true, true, true, true].map((filled, i) => (
-                                    <span key={i} className={filled ? "star" : ""}>
-                                        {STAR_SVG}
-                                    </span>
-                                ))}
-                            </div>
                         </div>
                     </div>
                     {headerBlock}

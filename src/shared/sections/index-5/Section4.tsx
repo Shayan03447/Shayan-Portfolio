@@ -28,9 +28,9 @@ const CARDS = [
         img: "/assets/imgs/projects/hargap/hargap-home.webp",
         alt: "HARGAP: cross-subject activity recognition results",
         metricPrefix: "",
-        metricValue: 1,
+        metricValue: 987, // experiments, as on the project page
         metricSuffix: "",
-        metricLabel: "MSc Research",
+        metricLabel: "experiments · MSc research",
         tags: ["PyTorch", "Time-Series", "Statistics", "Reproducible ML"],
         title: "HARGAP: Activity Recognition",
         linkText: "SEE HOW IT WORKS",
@@ -40,9 +40,9 @@ const CARDS = [
         img: "/assets/imgs/projects/salon-booking-agent/salon-card.webp",
         alt: "Salon Booking Agent architecture: customer DM, ingest, processor and sender",
         metricPrefix: "",
-        metricValue: 2,
+        metricValue: 699, // real chats analysed, as on the project page
         metricSuffix: "",
-        metricLabel: "In progress",
+        metricLabel: "chats analysed · in progress",
         tags: ["n8n", "PostgreSQL", "pgvector", "Meta Graph API"],
         title: "Salon Booking Agent",
         linkText: "SEE HOW IT WORKS",
@@ -52,7 +52,7 @@ const CARDS = [
         img: "/assets/imgs/pages/img-107.webp",
         alt: "AI Support Agent for Social DMs",
         metricPrefix: "",
-        metricValue: 3,
+        metricValue: null, // no verified figure yet: label only
         metricSuffix: "",
         metricLabel: "Customer Support",
         tags: ["RAG", "LangGraph", "Instagram + Facebook", "Python"],
@@ -64,7 +64,7 @@ const CARDS = [
         img: "/assets/imgs/pages/img-108.webp",
         alt: "AI Sales Lead Agent",
         metricPrefix: "",
-        metricValue: 4,
+        metricValue: null, // no verified figure yet: label only
         metricSuffix: "",
         metricLabel: "Lead Generation",
         tags: ["Web Scraping", "Website + SEO Audit", "LangChain", "Python"],
@@ -76,7 +76,7 @@ const CARDS = [
         img: "/assets/imgs/pages/img-109.webp",
         alt: "Email Outreach System",
         metricPrefix: "",
-        metricValue: 5,
+        metricValue: null, // no verified figure yet: label only
         metricSuffix: "",
         metricLabel: "Sales Outreach",
         tags: ["n8n", "LLM APIs", "Email", "Automation"],
@@ -88,7 +88,7 @@ const CARDS = [
         img: "/assets/imgs/pages/img-110.webp",
         alt: "RAG + MLOps Pipeline",
         metricPrefix: "",
-        metricValue: 6,
+        metricValue: null, // no verified figure yet: label only
         metricSuffix: "",
         metricLabel: "Knowledge Search",
         tags: ["RAG PIPELINE", "VECTOR DATABASE", "MLOPS", "MONITORING"],

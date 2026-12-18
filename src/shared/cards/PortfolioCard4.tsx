@@ -29,7 +29,8 @@ export type PortfolioCard4Props = {
     alt: string;
     href: string;
     metricPrefix: string;
-    metricValue: number;
+    /** A real figure, or null to show the label alone (never a list position). */
+    metricValue: number | null;
     metricLabel: string;
     metricSuffix?: string;
     tags: string[];
@@ -60,13 +61,15 @@ export default function PortfolioCard4({
                         <img src={img} alt={alt} width={600} height={400} loading="lazy" />
                     </CardLink>
                     <div className="card_case__studies-metric-overlay">
-                        <div className="h4 as-heading card_case__studies-metric-value">
-                            <OdometerCounter
-                                count={metricValue}
-                                prefix={metricPrefix}
-                                suffix={metricSuffix}
-                            />
-                        </div>
+                        {metricValue !== null && (
+                            <div className="h4 as-heading card_case__studies-metric-value">
+                                <OdometerCounter
+                                    count={metricValue}
+                                    prefix={metricPrefix}
+                                    suffix={metricSuffix}
+                                />
+                            </div>
+                        )}
                         <span className="card_case__studies-metric-label">{metricLabel}</span>
                     </div>
                     <div className="card_case__studies-tags-overlay">
