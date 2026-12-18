@@ -31,6 +31,11 @@ export async function getBlogPost(slug: string) {
 }
 
 // ── Projects and case studies ──
+// Synchronous versions, for the first render: the content is local, so lists can appear in
+// the first frame instead of one frame later (which pushed the page below them down).
+export const listProjects = () => [...PROJECTS].sort(bySortOrder);
+export const listCaseStudies = () => [...CASE_STUDIES].sort(bySortOrder);
+
 export async function getProjects() {
   return [...PROJECTS].sort(bySortOrder);
 }
@@ -39,9 +44,14 @@ export async function getCaseStudies() {
   return [...CASE_STUDIES].sort(bySortOrder);
 }
 
-export async function getEntry(kind: ContentKind, slug?: string) {
+/** Synchronous lookup, used for the first render so a detail page does not appear one frame late. */
+export function findEntry(kind: ContentKind, slug?: string) {
   const items = collection(kind);
   return (slug ? items.find((c) => c.slug === slug) : items[0]) ?? null;
+}
+
+export async function getEntry(kind: ContentKind, slug?: string) {
+  return findEntry(kind, slug);
 }
 
 export async function getRelated(kind: ContentKind, slugs: string[]) {

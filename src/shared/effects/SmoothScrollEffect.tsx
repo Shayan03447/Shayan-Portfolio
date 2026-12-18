@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
+import { usePrefersReducedMotion } from "@/shared/hooks/usePrefersReducedMotion";
 
 type ScrollSmootherInstance = {
   kill?: () => void;
@@ -23,6 +24,9 @@ export default function SmoothScrollEffect() {
   const footerTimelineRef = useRef<TimelineInstance | null>(null);
   const resizeObserverRef = useRef<ResizeObserver | null>(null);
   const { pathname } = useLocation();
+  // Reduced motion: native browser scroll and a static footer. Read once per mount, which is
+  // enough because the setting rarely changes mid-visit; GlobalEffects reacts live.
+  const reduced = usePrefersReducedMotion();
 
   // One-time init of ScrollSmoother + footer reveal.
   useEffect(() => {
@@ -62,7 +66,7 @@ export default function SmoothScrollEffect() {
       if (!mounted) return;
 
       // ScrollSmoother — let any plugin error surface in console for diagnostics.
-      if (smoothWrapper && smoothContent) {
+      if (smoothWrapper && smoothContent && !reduced) {
         const ScrollSmootherMod = await import("gsap/ScrollSmoother");
         const ScrollSmoother = ScrollSmootherMod.default as unknown as {
           create: (opts: object) => ScrollSmootherInstance;
@@ -83,7 +87,7 @@ export default function SmoothScrollEffect() {
       updatePlaceholderHeight();
 
       // Footer Fixed Bottom reveal
-      if (footerFixedBottom && footerFixedBottomInner && footerPlaceholder && mainElement) {
+      if (footerFixedBottom && footerFixedBottomInner && footerPlaceholder && mainElement && !reduced) {
         gsap.set(footerFixedBottomInner, { scale: 0.95 });
         const tl = gsap
           .timeline({
@@ -112,7 +116,7 @@ export default function SmoothScrollEffect() {
       scrollSmootherRef.current?.kill?.();
       scrollSmootherRef.current = null;
     };
-  }, []);
+  }, [reduced]);
 
   // Re-scan `[data-speed]` / `[data-lag]` only on SUBSEQUENT route changes (not the initial
   // render — `effects: true` at create time already scanned). ScrollSmoother only auto-scans

@@ -37183,3 +37183,141 @@ span.card_case__studies-tag:hover {
   background: rgba(20, 20, 20, 0.55);
   border-color: rgba(255, 255, 255, 0.3);
 }
+
+/*----------------------------------------*/
+/*  Typography: reading rhythm
+/*  The template set every paragraph to line-height 1.2. Leading now scales
+/*  with the size: ~1.55 at 16px, ~1.45 at 20px, ~1.33 at 32px, so body text
+/*  breathes and large display lines stay tight.
+/*----------------------------------------*/
+p {
+  line-height: calc(1.1em + 0.45rem);
+}
+:where(main) li,
+:where(main) blockquote,
+:where(main) figcaption {
+  line-height: calc(1.1em + 0.45rem);
+}
+/* Heading look on a <p> keeps heading leading. */
+p.as-heading {
+  line-height: 1.2;
+}
+.sec-2-portfolio-details-3__stat-label {
+  line-height: 1.4;
+}
+:where(h1, h2, h3, h4, h5, h6, .as-heading):not(:where(.reveal-text)) {
+  text-wrap: balance;
+}
+:where(p, li, blockquote, figcaption) {
+  text-wrap: pretty;
+}
+/* Comfortable reading width for long paragraphs. */
+.measure {
+  max-width: 56ch; /* ~70 characters in DM Sans */
+}
+.card_case__studies-desc {
+  max-width: min(75%, 52ch);
+}
+/* Featured label: 12px instead of 10px, deeper orange so white text passes AA (5.1:1). */
+.card_case__studies-featured-tag {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  background: #c93a0b;
+}
+
+/*----------------------------------------*/
+/*  Polish: visible keyboard focus
+/*  The template removed outlines (a:focus { outline: none }) and gave nothing
+/*  back. Shown only for keyboard use (:focus-visible), so mouse clicks look
+/*  exactly as before. !important is needed to beat the template's a:focus rule.
+/*----------------------------------------*/
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #f0460e !important;
+  outline-offset: 3px !important;
+  border-radius: 4px;
+}
+/* Dark surfaces: a light ring so it never disappears. */
+.bg-neutral-700 a:focus-visible,
+.bg-neutral-700 button:focus-visible,
+a.bg-neutral-700:focus-visible,
+.footer-fixed-bottom a:focus-visible,
+.card_case__studies-card--overlay a:focus-visible,
+.card_case__studies-list a:focus-visible,
+.block-journey a:focus-visible,
+.block-journey button:focus-visible {
+  outline-color: #fefefe !important;
+}
+/* Form fields draw their own border; keep the ring tight. */
+.sec-4-about-form__input:focus-visible {
+  outline-offset: 0 !important;
+  border-radius: 0;
+}
+
+/* Contact page: address/phone/email block is a span, so it missed the paragraph leading. */
+.fz-font-md.neutral-500 {
+  line-height: calc(1.1em + 0.45rem);
+}
+
+/*----------------------------------------*/
+/*  Reduced motion
+/*  JS effects are handled in GlobalEffects / SmoothScrollEffect. Here: CSS-only motion.
+/*  Opacity and colour changes stay, so hover and focus feedback still work.
+/*----------------------------------------*/
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .scroll-rotate,
+  .anim-zoomin img,
+  .scale-img-from-to {
+    animation: none !important;
+    transform: none !important;
+  }
+  .card_case__studies-card img,
+  .alt-portfolio-thumb img {
+    transition: none !important;
+  }
+}
+
+/*----------------------------------------*/
+/*  Performance: no Font Awesome
+/*  The 465 KB Font Awesome stylesheet (plus 4 font files) was loaded on every page for
+/*  five glyphs. They are replaced here with plain characters and a drawn chevron.
+/*----------------------------------------*/
+.at-faq-button::before,
+.at-faq-button::after {
+  content: "\2212"; /* minus */
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 400;
+}
+.at-faq-button.collapsed::after {
+  content: "+";
+}
+.nice-select::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: 0;
+  border-right: 2px solid var(--at-neutral-900);
+  border-bottom: 2px solid var(--at-neutral-900);
+  font-family: inherit;
+  transform: translateY(-75%) rotate(45deg);
+}
+.nice-select.open::after {
+  transform: translateY(-25%) rotate(225deg);
+}
+#ball .ball-drag::before {
+  content: "\2039"; /* single left angle quote */
+  font-family: inherit;
+}
+#ball .ball-drag::after {
+  content: "\203A"; /* single right angle quote */
+  font-family: inherit;
+}

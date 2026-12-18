@@ -29,6 +29,8 @@ import Home12Sec2StackEffect from "@/shared/effects/Home12Sec2StackEffect";
 import Home15Sec6FlipEffect from "@/shared/effects/Home15Sec6FlipEffect";
 import MagnificPopupEffect from "@/shared/effects/MagnificPopupEffect";
 import CursorTrailEffect from "@/shared/effects/CursorTrailEffect";
+import { usePrefersReducedMotion } from "@/shared/hooks/usePrefersReducedMotion";
+import { useEffect } from "react";
 
 /**
  * Remount effects on route change so new page DOM is initialized.
@@ -44,25 +46,39 @@ export default function GlobalEffects() {
   useCollapse();
   useImageHoverEffects();
 
+  // Reduced motion: drop movement that is only decoration (parallax, rotation, marquee, cursor
+  // trail, scale-on-scroll) and let the remaining reveals finish at once, so text and images are
+  // simply there. Nothing here hides content: those effects only ever add movement.
+  const reduced = usePrefersReducedMotion();
+  useEffect(() => {
+    let cancelled = false;
+    import("gsap").then(({ default: gsap }) => {
+      if (!cancelled) gsap.globalTimeline.timeScale(reduced ? 1000 : 1);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [reduced]);
+
   return (
     <>
-      <ParallaxSceneEffect key={`scene-${key}`} />
-      <ParallaxEffect key={`parallax-${key}`} />
+      {!reduced && <ParallaxSceneEffect key={`scene-${key}`} />}
+      {!reduced && <ParallaxEffect key={`parallax-${key}`} />}
       <RevealTextEffect key={`reveal-${key}`} />
       <AboutSvgEffect key={`about-svg-${key}`} />
       <PanelPinEffect key={`panel-pin-${key}`} />
       <ScrollMoveUpEffect key={`move-${key}`} />
       <ScrollSectionEffects key={`scroll-sections-${key}`} />
-      <ScrollRotateMoveEffect key={`rotate-move-${key}`} />
-      <ScrollRotateIdleEffect key={`rotate-idle-${key}`} />
+      {!reduced && <ScrollRotateMoveEffect key={`rotate-move-${key}`} />}
+      {!reduced && <ScrollRotateIdleEffect key={`rotate-idle-${key}`} />}
       <AtBrandScrollEffect key={`brand-scroll-${key}`} />
       <CardAwardPreviewEffect key={`card-award-${key}`} />
       <AtItemAnimeEffect key={`at-item-anime-${key}`} />
       <FadeAnimEffect key={`fade-${key}`} />
-      <ScaleImageScrollEffect key={`scale-img-${key}`} />
+      {!reduced && <ScaleImageScrollEffect key={`scale-img-${key}`} />}
       <CharAnimEffect key={`char-anim-${key}`} />
-      <ThrowableEffect key={`throwable-${key}`} />
-      <CarouselTickerEffect key={`carousel-ticker-${key}`} />
+      {!reduced && <ThrowableEffect key={`throwable-${key}`} />}
+      {!reduced && <CarouselTickerEffect key={`carousel-ticker-${key}`} />}
       <Home8Sec8PinEffect key={`h8s8pin-${key}`} />
       <TextScrambleEffect key={`text-scramble-${key}`} />
       <AnimZoominEffect key={`anim-zoomin-${key}`} />
@@ -72,7 +88,7 @@ export default function GlobalEffects() {
       <Home12Sec2StackEffect key={`h12s2stack-${key}`} />
       <Home15Sec6FlipEffect key={`h15s6flip-${key}`} />
       <MagnificPopupEffect key={`magnific-${key}`} />
-      <CursorTrailEffect key={`cursor-trail-${key}`} />
+      {!reduced && <CursorTrailEffect key={`cursor-trail-${key}`} />}
     </>
   );
 }

@@ -20,7 +20,7 @@ export default function Section6() {
                     <div className="col-lg-6 sec-6-portfolio-details-3__col at_fade_anim" data-fade-from="left" data-delay=".1">
                         <span className="d-block fz-font-label text-uppercase fw-600 neutral-500 mb-3">01 — The Solution</span>
                         <h3 className="fz-font-3xl fw-500 neutral-950 mb-30">{cs.solution_heading}</h3>
-                        {cs.solution_paragraph && <p className="fz-font-md neutral-500 mb-30">{cs.solution_paragraph}</p>}
+                        {cs.solution_paragraph && <p className="measure fz-font-md neutral-500 mb-30">{cs.solution_paragraph}</p>}
                         <ul className="sec-6-portfolio-details-3__list ps-0 mb-0">
                             {cs.solution_items.map((item) => <li key={item}>{item}</li>)}
                         </ul>
@@ -28,7 +28,7 @@ export default function Section6() {
                     <div className="col-lg-6 sec-6-portfolio-details-3__col sec-6-portfolio-details-3__col--right at_fade_anim" data-fade-from="right" data-delay=".2">
                         <span className="d-block fz-font-label text-uppercase fw-600 neutral-500 mb-3">02 — Outcome</span>
                         <h3 className="fz-font-3xl fw-500 neutral-950 mb-30">{cs.outcome_heading}</h3>
-                        <p className="fz-font-md neutral-500 mb-30">{cs.outcome_paragraph}</p>
+                        <p className="measure fz-font-md neutral-500 mb-30">{cs.outcome_paragraph}</p>
                         <ul className="sec-6-portfolio-details-3__list ps-0 mb-0">
                             {cs.outcome_items.map((item) => <li key={item}>{item}</li>)}
                         </ul>

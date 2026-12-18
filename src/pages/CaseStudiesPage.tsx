@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import PageMeta from "@/seo/PageMeta";
-import { detailPath, getCaseStudies, type CaseStudy } from "@/lib/content";
+import { detailPath, listCaseStudies, type CaseStudy } from "@/lib/content";
 
 // Case Studies list: one large card per entry in src/content/caseStudies.ts.
 
@@ -66,14 +66,9 @@ function CaseStudyCard({ cs, index }: { cs: CaseStudy; index: number }) {
 }
 
 export default function CaseStudiesPage() {
-    const [items, setItems] = useState<CaseStudy[]>([]);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        getCaseStudies()
-            .then(setItems)
-            .finally(() => setLoading(false));
-    }, []);
+    // Local content: ready on the first render, so nothing below the list jumps when it appears.
+    const [items] = useState<CaseStudy[]>(listCaseStudies);
+    const loading = false;
 
     return (
         <>

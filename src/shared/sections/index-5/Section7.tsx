@@ -62,14 +62,12 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
     );
     const bodyBlock = (
         <div className="bg-neutral-0 rounded-4 p-5 mt-2">
-            <h6 className="fz-font-md fw-500 text-end mb-0">
+            <div className="h6 as-heading fz-font-md fw-500 text-end mb-0">
+                {/* One block per line: the template hides <br> on phones, which glued "CEO" to the company name. */}
                 {item.roleLine.split("\n").map((line, i) => (
-                    <span key={i}>
-                        {line}
-                        {i < item.roleLine.split("\n").length - 1 && <br />}
-                    </span>
+                    <span key={i} className="d-block">{line}</span>
                 ))}
-            </h6>
+            </div>
             <div className="pt-30">
                 <div className="sec-2-home-5__avatar-sm">
                     <img
@@ -102,14 +100,12 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
             ) : (
                 <>
                     <div className="bg-neutral-0 rounded-4 p-5 mb-2">
-                        <h6 className="fz-font-md fw-500 text-end mb-0">
+                        <div className="h6 as-heading fz-font-md fw-500 text-end mb-0">
+                            {/* One block per line: the template hides <br> on phones, which glued "CEO" to the company name. */}
                             {item.roleLine.split("\n").map((line, i) => (
-                                <span key={i}>
-                                    {line}
-                                    {i < item.roleLine.split("\n").length - 1 && <br />}
-                                </span>
+                                <span key={i} className="d-block">{line}</span>
                             ))}
-                        </h6>
+                        </div>
                         <div className="pt-30">
                             <div className="sec-2-home-5__avatar-sm">
                                 <img

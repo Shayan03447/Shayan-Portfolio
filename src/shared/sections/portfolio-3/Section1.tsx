@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import PortfolioCard3 from "@/shared/cards/PortfolioCard3";
 import OdometerCounter from "@/shared/elements/OdometerCounter";
@@ -12,7 +12,7 @@ const FILTERS: FilterOption[] = [
     { value: "rag-mlops", label: "RAG & MLOps" },
     { value: "ml-research", label: "ML Research" },
 ];
-import { getProjects, type CaseStudy } from "@/lib/content";
+import { listProjects, type CaseStudy } from "@/lib/content";
 
 // A project with a full write-up (intro_paragraph) opens its own page, which links to GitHub.
 // Other projects open their GitHub repo (demo_url) directly; without one, their detail page.
@@ -40,17 +40,11 @@ const PLAY_ICON = (
 );
 
 export default function Section1() {
-    const [allItems, setAllItems] = useState<CaseStudy[]>([]);
-    const [featured, setFeatured] = useState<CaseStudy | null>(null);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        getProjects().then((data) => {
-            setFeatured(data.find((d) => d.is_featured) ?? null);
-            setAllItems(data.filter((d) => !d.is_featured));
-            setLoading(false);
-        }).catch(() => setLoading(false));
-    }, []);
+    // Local content: ready on the first render, so nothing below the list jumps when it appears.
+    const [projects] = useState<CaseStudy[]>(listProjects);
+    const featured = projects.find((d) => d.is_featured) ?? null;
+    const allItems = projects.filter((d) => !d.is_featured);
+    const loading = false;
 
     const portfolioItems = allItems.map((item) => ({
         classList: "col-lg-6",

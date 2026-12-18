@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { detailPath, getEntry, type CaseStudy, type ContentKind } from "@/lib/content";
+import { detailPath, findEntry, getEntry, type CaseStudy, type ContentKind } from "@/lib/content";
 
 interface CaseStudyCtx {
   data: CaseStudy | null;
@@ -20,12 +20,13 @@ const Ctx = createContext<CaseStudyCtx>({ data: null, loading: true, kind: "proj
 export function CaseStudyProvider({ kind = "project", children }: { kind?: ContentKind; children: React.ReactNode }) {
   const { slug } = useParams<{ slug?: string }>();
   const navigate = useNavigate();
-  const [data, setData] = useState<CaseStudy | null>(null);
-  const [loading, setLoading] = useState(true);
+  // Local content: the entry is known on the first render (no empty frame, no layout jump).
+  const [data, setData] = useState<CaseStudy | null>(() => findEntry(kind, slug));
+  const [loading, setLoading] = useState(() => !findEntry(kind, slug));
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
+    setLoading(!findEntry(kind, slug)); // known entries never flash the loading state
     (async () => {
       const found = await getEntry(kind, slug);
       if (!found && slug) {

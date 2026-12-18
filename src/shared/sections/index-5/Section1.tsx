@@ -60,7 +60,9 @@ export default function Section1() {
                                     alt=""
                                     width={214}
                                     height={138}
-                                    style={{ width: "auto", height: "auto" }} loading="lazy" />
+                                    // Space is reserved up front (aspect-ratio) so the text beside it does not jump when it loads.
+                                    style={{ width: 214, maxWidth: "100%", height: "auto", aspectRatio: "214 / 138" }}
+                                    fetchPriority="high" />
                             </div>
 
                             <div className="col-lg-4 mx-lg-auto d-none d-lg-block z-index-1">
@@ -75,7 +77,7 @@ export default function Section1() {
                                         alt=""
                                         width={560}
                                         height={860}
-                                        className="d-none d-lg-block" loading="lazy" />
+                                        className="d-none d-lg-block" fetchPriority="high" />
                                     <div className="p-absolute bottom-0 start-50 translate-middle-x z-n1 d-lg-none d-xxl-block">
                                         <h1 className="fz-290 fw-600 text-nowrap lh-1">Shayan</h1>
                                     </div>
