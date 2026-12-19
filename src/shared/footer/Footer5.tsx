@@ -9,14 +9,6 @@ const QUICK_LINKS_1 = [
     { label: "Contact", href: "/contact-2" },
 ];
 
-const TAGS = [
-    "[ Clear scope ]",
-    "[ Data-Driven ]",
-    "[ Honest updates ]",
-    "[ Built to last ]",
-    "[ Support after launch ]",
-];
-
 const DECO_SVG_1 = (
     <svg xmlns="http://www.w3.org/2000/svg" width="57" height="91" viewBox="0 0 57 91" fill="none">
         <path opacity="0.1" d="M0 0L56.4024 33.572V90.336L0 56.46V0Z" fill="#515151" />
@@ -115,19 +107,6 @@ export default function Footer5() {
                             <div className="col-12">
                                 <div className="h1 as-heading d-flex align-items-end justify-content-center lh-1 fz-200 mb-0 text-nowrap" aria-hidden="true">
                                     Shayan
-                                </div>
-                            </div>
-                            <div className="col-12">
-                                <div
-                                    className="bg-neutral-50 rounded-3 d-flex flex-wrap align-items-center justify-content-lg-between justify-content-center pt-10 pb-10 gap-md-4 gap-2 pl-30 pr-30"
-                                    data-fade-from="bottom"
-                                    data-duration="2"
-                                >
-                                    {TAGS.map((tag, i) => (
-                                        <p key={i} className="neutral-900 mb-0">
-                                            {tag}
-                                        </p>
-                                    ))}
                                 </div>
                             </div>
                         </div>

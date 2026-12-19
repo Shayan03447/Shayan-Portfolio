@@ -83,7 +83,6 @@ export default function Section6() {
                             className="at-btn-group at_fade_anim"
                             data-delay=".4"
                             data-fade-from="bottom"
-                            data-ease="bounce"
                         >
                             <Link className="at-btn-circle bg-neutral-700" to="/contact-2" tabIndex={-1} aria-hidden="true">
                                 {ARROW_CIRCLE_SVG}
@@ -141,14 +140,11 @@ export default function Section6() {
                                     <span className="journey-list__date">{item.date}</span>
                                     <div className="journey-list__body">
                                         <h6 className="journey-list__title neutral-0">
-                                            {item.title}{" · "}
-                                            <span className="journey-list__company">{item.company}</span>
+                                            {item.title}
+                                            <span className="journey-list__company d-block">{item.company}</span>
                                         </h6>
                                         <p className="journey-list__desc">{item.desc}</p>
                                     </div>
-                                    <span className="journey-list__link" aria-hidden="true">
-                                        {ARROW_SVG}
-                                    </span>
                                 </li>
                             ))}
                         </ul>

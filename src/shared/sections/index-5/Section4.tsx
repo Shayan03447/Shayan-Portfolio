@@ -98,14 +98,6 @@ const CARDS = [
     },
 ];
 
-const FOOTER_TAGS = [
-    "[ AI-powered ]",
-    "[ Business-focused ]",
-    "[ Build for growth ]",
-    "[ Client-centric ]",
-    "[ Future-ready ]",
-];
-
 export default function Section4() {
     return (
         <div className="bg-neutral-50">
@@ -133,7 +125,6 @@ export default function Section4() {
                                     className="at-btn-group at_fade_anim"
                                     data-delay=".4"
                                     data-fade-from="bottom"
-                                    data-ease="bounce"
                                 >
                                     <a className="at-btn-circle" href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
                                         {ARROW_CIRCLE_SVG}
@@ -156,22 +147,6 @@ export default function Section4() {
                                     <PortfolioCard4 {...card} />
                                 </div>
                             ))}
-                        </div>
-
-                        <div className="row pt-100">
-                            <div className="col-12 order-5">
-                                <div
-                                    className="d-flex flex-wrap align-items-center justify-content-lg-between justify-content-center pb-30 gap-md-4 gap-2 at_fade_anim"
-                                    data-fade-from="bottom"
-                                    data-duration="2"
-                                >
-                                    {FOOTER_TAGS.map((tag, i) => (
-                                        <p key={i} className="neutral-900 mb-0">
-                                            {tag}
-                                        </p>
-                                    ))}
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </section>

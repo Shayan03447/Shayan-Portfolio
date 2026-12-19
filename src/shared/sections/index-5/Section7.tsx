@@ -51,16 +51,11 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
             </h3>
         </div>
     );
-    const bodyBlock = (
-        <div className="bg-neutral-0 rounded-4 p-5 mt-2">
-            <div className="h6 as-heading fz-font-md fw-500 text-end mb-0">
-                {/* One block per line: the template hides <br> on phones, which glued "CEO" to the company name. */}
-                {item.roleLine.split("\n").map((line, i) => (
-                    <span key={i} className="d-block">{line}</span>
-                ))}
-            </div>
-            <div className="pt-30">
-                <div className="sec-2-home-5__avatar-sm">
+    // Logo and role sit together, so the company reads as one unit; the quote follows.
+    const inner = (
+        <>
+            <div className="d-flex align-items-center gap-3">
+                <div className="sec-2-home-5__avatar-sm flex-shrink-0">
                     <img
                         src={item.avatar}
                         alt={item.name}
@@ -68,12 +63,19 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
                         height={65}
                         className="img-cover" loading="lazy" />
                 </div>
-                <blockquote className="neutral-500 fz-font-lg fw-500 mb-0 mt-30">
-                    {item.quote}
-                </blockquote>
+                <div className="h6 as-heading fz-font-md fw-500 mb-0">
+                    {/* One block per line: the template hides <br> on phones, which glued "CEO" to the company name. */}
+                    {item.roleLine.split("\n").map((line, i) => (
+                        <span key={i} className="d-block">{line}</span>
+                    ))}
+                </div>
             </div>
-        </div>
+            <blockquote className="neutral-500 fz-font-lg fw-500 mb-0 mt-30">
+                {item.quote}
+            </blockquote>
+        </>
     );
+    const bodyBlock = <div className="bg-neutral-0 rounded-4 p-5 mt-2">{inner}</div>;
     return (
         <div className="hover-unborder">
             {item.headerFirst ? (
@@ -83,27 +85,7 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
                 </>
             ) : (
                 <>
-                    <div className="bg-neutral-0 rounded-4 p-5 mb-2">
-                        <div className="h6 as-heading fz-font-md fw-500 text-end mb-0">
-                            {/* One block per line: the template hides <br> on phones, which glued "CEO" to the company name. */}
-                            {item.roleLine.split("\n").map((line, i) => (
-                                <span key={i} className="d-block">{line}</span>
-                            ))}
-                        </div>
-                        <div className="pt-30">
-                            <div className="sec-2-home-5__avatar-sm">
-                                <img
-                                    src={item.avatar}
-                                    alt={item.name}
-                                    width={65}
-                                    height={65}
-                                    className="img-cover" loading="lazy" />
-                            </div>
-                            <blockquote className="neutral-500 fz-font-lg fw-500 mb-0 mt-30">
-                                {item.quote}
-                            </blockquote>
-                        </div>
-                    </div>
+                    <div className="bg-neutral-0 rounded-4 p-5 mb-2">{inner}</div>
                     {headerBlock}
                 </>
             )}
@@ -133,7 +115,7 @@ export default function Section7() {
                     </div>
                     <div className="col-xxl-5 col-md-8 ms-xxl-auto">
                         <div className="d-flex align-items-center gap-5 justify-content-xxl-end">
-                            <div className="h6 as-heading fw-600">
+                            <div className="h6 as-heading fw-600 text-nowrap">
                                 Lahore, Pakistan.
                             </div>
                             <div>

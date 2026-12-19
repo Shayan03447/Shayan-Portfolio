@@ -70,7 +70,6 @@ export default function Section1() {
                                     className="p-relative at_fade_anim"
                                     data-delay=".5"
                                     data-fade-from="bottom"
-                                    data-ease="bounce"
                                 >
                                     <img
                                         src="/assets/imgs/pages/img-101.webp"
@@ -86,24 +85,29 @@ export default function Section1() {
 
                             <div className="col-lg-3 col-md-6 mx-lg-auto z-index-2">
                                 <div className="icon mb-30">{DIAMOND_ICON}</div>
-                                <h4>I&apos;m Shayan</h4>
+                                <h4 className="mb-1">I&apos;m Shayan</h4>
+                                {/* Role line: what he does, stated once, right under the name. */}
+                                <p className="neutral-900 fw-600 mb-3">AI Automation Engineer · Lahore, remote worldwide</p>
                                 <p className="fz-lg neutral-900 fw-600">
                                     A full-stack AI engineer who came up through machine learning and MLOps. I build AI agents, automate workflows, develop software, RAG assistants and launch practical products for businesses.
                                 </p>
-                                <div
-                                    className="at-btn-group at-btn-group-transparent at_fade_anim"
-                                    data-delay=".5"
-                                    data-fade-from="bottom"
-                                    data-ease="bounce"
-                                >
-                                    <Link className="at-btn-circle" to="/portfolio-3" tabIndex={-1} aria-hidden="true">
-                                        {ARROW_CIRCLE_SVG}
-                                    </Link>
-                                    <Link className="at-btn z-index-1" to="/portfolio-3">
-                                        View latest Projects
-                                    </Link>
-                                    <Link className="at-btn-circle" to="/portfolio-3" tabIndex={-1} aria-hidden="true">
-                                        {ARROW_CIRCLE_SVG}
+                                {/* Proof line: both figures are on this site (9 case studies, 4 roles in the timeline). */}
+                                <p className="neutral-500 fw-500 mb-30">9 case studies · 4 companies since 2025</p>
+                                <div className="d-flex flex-wrap align-items-center gap-3">
+                                    {/* No scroll fade here: this button is on the first screen and must never wait to appear. */}
+                                    <div className="at-btn-group at-btn-group-transparent">
+                                        <Link className="at-btn-circle" to="/portfolio-3" tabIndex={-1} aria-hidden="true">
+                                            {ARROW_CIRCLE_SVG}
+                                        </Link>
+                                        <Link className="at-btn z-index-1" to="/portfolio-3">
+                                            View latest Projects
+                                        </Link>
+                                        <Link className="at-btn-circle" to="/portfolio-3" tabIndex={-1} aria-hidden="true">
+                                            {ARROW_CIRCLE_SVG}
+                                        </Link>
+                                    </div>
+                                    <Link to="/contact-2" className="neutral-900 fw-600 text-decoration-underline py-2">
+                                        Contact me
                                     </Link>
                                 </div>
                             </div>

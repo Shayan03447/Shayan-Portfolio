@@ -31,22 +31,12 @@ const QUOTE_ICON_SVG = (
 );
 
 const HERO_LIST_ITEMS = [
-    // What clients buy
     "AI agents for sales, support and operations",
-    "Lead capture & qualification",
-    "Automated follow-ups & routing",
-    "CRM & WhatsApp integrations",
+    "Lead capture, follow-ups & CRM / WhatsApp integrations",
     "Workflow discovery & process mapping",
-    "Automation: connecting systems, teams and workflows",
-    "Custom software for real business needs",
-    "Operational reporting systems",
-    // How it gets built
-    "AI agent architecture & development",
-    "RAG systems (retrieval-augmented generation)",
-    "Tool calling & workflow orchestration",
-    "Knowledge bases & data integration",
-    "API design & development",
-    "Testing, deployment & monitoring",
+    "Custom software, APIs & operational reporting",
+    "RAG systems, knowledge bases & data integration",
+    "Tool calling, testing, deployment & monitoring",
 ];
 
 // Tools backed by Shayan's public GitHub repos (checked Dec 2026), strongest first.
@@ -58,14 +48,6 @@ const SKILLS_LIST_ITEMS = [
     { label: "Backend & UI", tools: "Python, FastAPI, Streamlit, React, Next.js" },
     { label: "Data & ML", tools: "PyTorch, scikit-learn, pandas, PostgreSQL, Redis" },
     { label: "LLMOps & MLOps", tools: "Arize Phoenix, LangSmith, Docker, GitHub Actions, DVC, AWS" },
-];
-
-const FOOTER_TAGS = [
-    "[ AI-powered ]",
-    "[ Business-focused ]",
-    "[ Build for growth ]",
-    "[ Client-centric ]",
-    "[ Future-ready ]",
 ];
 
 export default function Section2() {
@@ -135,7 +117,7 @@ export default function Section2() {
                                             </div>
                                         </div>
                                     </div>
-                                    <div className="sec-2-home-5__card sec-2-home-5__card--list p-4 d-flex align-items-center">
+                                    <div className="sec-2-home-5__card sec-2-home-5__card--list p-4 d-flex align-items-start">
                                         <ul className="sec-2-home-5__list list-unstyled mb-0">
                                             {HERO_LIST_ITEMS.map((item, i) => (
                                                 <li key={i} className="sec-2-home-5__list-item">
@@ -178,7 +160,7 @@ export default function Section2() {
                                             </div>
                                         </div>
                                         {/* Room for the product picture, which only shows on large screens */}
-                                        <div className="d-none d-lg-block" style={{ height: 145 }} />
+                                        <div className="d-none d-lg-block" style={{ height: 200 }} />
                                         <div className="sec-2-home-5__product-img-wrap p-absolute bottom-0 end-0 d-none d-lg-block">
                                             <img
                                                 src="/assets/imgs/pages/img-104.webp"
@@ -190,13 +172,38 @@ export default function Section2() {
                                                 style={{ width: "auto", height: "auto" }} loading="lazy" />
                                         </div>
                                     </div>
+                                    <div className="row g-2 mt-1">
+                                        <div className="col-md-6 d-none d-md-block">
+                                            <div className="sec-2-home-5__card sec-2-home-5__card--small sec-2-home-5__card--img rounded-4 h-100 fix">
+                                                <div className="img">
+                                                    <img
+                                                        src="/assets/imgs/pages/img-106.webp"
+                                                        alt=""
+                                                        width={242}
+                                                        height={248}
+                                                        className="sec-2-home-5__thumb-img at_fade_anim"
+                                                        data-delay=".5"
+                                                        style={{ width: "auto", height: "auto" }} loading="lazy" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="col-md-6">
+                                            <div className="sec-2-home-5__card sec-2-home-5__card--small sec-2-home-5__card--quote bg-neutral-0 overflow-hidden h-100">
+                                                <div className="sec-2-home-5__quote-icon mb-20">{QUOTE_ICON_SVG}</div>
+                                                <blockquote className="neutral-900 fz-font-md fw-500 mb-0">
+                                                    &quot;A model is only as good as the data behind it. That&apos;s why every
+                                                    project starts with your data, not the code.&quot;
+                                                </blockquote>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
                             {/* Column 3 */}
                             <div className="col-xxl-4 col-12">
                                 <div className="sec-2-home-5__col sec-2-home-5__col--three">
-                                    <div className="sec-2-home-5__card sec-2-home-5__card--small rounded-4 bg-neutral-0 p-4 p-md-5 p-relative fix mb-20">
+                                    <div className="sec-2-home-5__card sec-2-home-5__card--small rounded-4 bg-neutral-0 p-4 p-md-5 p-relative fix">
                                         <div className="pb-80 d-flex flex-column">
                                             <div className="d-flex align-items-center gap-3 mb-3">
                                                 <div className="sec-2-home-5__stat">5</div>
@@ -229,47 +236,6 @@ export default function Section2() {
                                                 style={{ width: "auto", height: "auto" }} loading="lazy" />
                                         </div>
                                     </div>
-                                    <div className="row g-2">
-                                        <div className="col-md-6">
-                                            <div className="sec-2-home-5__card sec-2-home-5__card--small sec-2-home-5__card--img rounded-4 h-100 fix">
-                                                <div className="img">
-                                                    <img
-                                                        src="/assets/imgs/pages/img-106.webp"
-                                                        alt=""
-                                                        width={242}
-                                                        height={248}
-                                                        className="sec-2-home-5__thumb-img at_fade_anim"
-                                                        data-delay=".5"
-                                                        style={{ width: "auto", height: "auto" }} loading="lazy" />
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div className="col-md-6">
-                                            <div className="sec-2-home-5__card sec-2-home-5__card--small sec-2-home-5__card--quote bg-neutral-0 overflow-hidden h-100">
-                                                <div className="sec-2-home-5__quote-icon mb-20">{QUOTE_ICON_SVG}</div>
-                                                <blockquote className="neutral-900 fz-font-md fw-500 mb-0">
-                                                    &quot;A model is only as good as the data behind it. That&apos;s why every
-                                                    project starts with your data, not the code.&quot;
-                                                </blockquote>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="row pt-70">
-                            <div className="col-12 order-5">
-                                <div
-                                    className="d-flex flex-wrap align-items-center justify-content-lg-between justify-content-center gap-md-5 gap-2 at_fade_anim"
-                                    data-fade-from="bottom"
-                                    data-duration="2"
-                                >
-                                    {FOOTER_TAGS.map((tag, i) => (
-                                        <p key={i} className="neutral-900 mb-0">
-                                            {tag}
-                                        </p>
-                                    ))}
                                 </div>
                             </div>
                         </div>

@@ -37321,3 +37321,116 @@ a.bg-neutral-700:focus-visible,
   content: "\203A"; /* single right angle quote */
   font-family: inherit;
 }
+
+/* ===== layout pass =====
+   1. Full-bleed dark sections get the same side inset as the rounded white sections
+      (mx-lg-3 / mx-2), so every section's content starts on one left edge.
+   2. Journey rows: company on its own line, symmetric row padding, no decorative arrow column.
+   3. "Why work with me": columns end on one baseline. */
+.sec-6-home-5,
+.home-5-section-7 {
+  padding-inline: 8px;
+}
+@media (min-width: 992px) {
+  .sec-6-home-5,
+  .home-5-section-7 {
+    padding-inline: 16px;
+  }
+}
+.block-journey .journey-list__item {
+  grid-template-columns: minmax(140px, 180px) 1fr;
+  padding: 28px 0;
+}
+.block-journey .journey-list__item:first-child {
+  padding-top: 0;
+}
+.block-journey .journey-list__item:last-child {
+  padding-bottom: 0;
+}
+.block-journey .journey-list__desc {
+  margin-bottom: 0;
+}
+.block-journey .journey-list__company {
+  font-weight: 400;
+  opacity: 0.75;
+  font-size: 0.8em;
+  letter-spacing: 0;
+  margin-top: 2px;
+}
+@media (max-width: 991.98px) {
+  .block-journey .journey-list__item {
+    grid-template-columns: 1fr;
+  }
+  .block-journey .journey-list__item .journey-list__body {
+    grid-row: 2;
+  }
+}
+.sec-2-home-5__col--three > .sec-2-home-5__card--small:first-child {
+  flex: 1;
+}
+.sec-2-home-5__card--list .sec-2-home-5__list {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: stretch;
+  width: 100%;
+}
+
+/* Project and case-study cards: the figure box is a caption, not a second panel.
+   Smaller, so it sits below the artwork instead of covering it; cards in one row
+   share a height and the footer link never wraps. */
+.card_case__studies-metric-overlay {
+  bottom: 20px;
+  left: 20px;
+  padding: 14px 20px;
+  gap: 0;
+}
+.card_case__studies-metric-overlay .card_case__studies-metric-value {
+  font-size: 36px;
+  margin-bottom: 2px;
+  line-height: 1.1;
+}
+.card_case__studies-metric-overlay .card_case__studies-metric-label {
+  font-size: 15px;
+  line-height: 1.3;
+}
+.card_case__studies-tags-overlay {
+  bottom: 20px;
+  right: 20px;
+}
+.card_case__studies-list--row,
+.card_case__studies-list--row .card_case__studies-card {
+  height: 100%;
+}
+.card_case__studies-card--overlay .card_case__studies-footer {
+  flex: 1;
+}
+.card_case__studies-link {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ===== professional register: quieter type, one restrained accent =====
+   Display type sat at -5% tracking, tight enough for letters to touch. Relaxed to -3%
+   (still inside the -4% floor). One warm accent (the same orange as the focus ring,
+   darkened to pass AA on light surfaces) marks interaction only: hover and selection. */
+:root {
+  --pro-accent: #c93a0b;
+}
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  letter-spacing: -0.03em;
+}
+.card_case__studies-footer-title {
+  letter-spacing: -0.03em;
+}
+::selection {
+  background: var(--pro-accent);
+  color: #fff;
+}
+header .at-header-menu a:hover, header nav a:hover,
+footer a:hover,
+.common-underline:hover,
+a.text-decoration-underline:hover {
+  color: var(--pro-accent);
+}

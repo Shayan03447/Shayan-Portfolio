@@ -27,14 +27,6 @@ const ARROW_CIRCLE_SVG = (
 
 const HOME_LIMIT = 4;
 
-const FOOTER_TAGS = [
-    "[ AI-powered ]",
-    "[ Business-focused ]",
-    "[ Build for growth ]",
-    "[ Client-centric ]",
-    "[ Future-ready ]",
-];
-
 // The card's big number. Uses `metric_value` + `metric_label` when set (e.g. "70+"),
 // otherwise the first stat that is a plain number (e.g. "699").
 function headlineStat(cs: CaseStudy) {
@@ -86,7 +78,6 @@ export default function SectionCaseStudies() {
                                     className="at-btn-group at_fade_anim"
                                     data-delay=".4"
                                     data-fade-from="bottom"
-                                    data-ease="bounce"
                                 >
                                     <Link className="at-btn-circle" to="/case-studies" aria-label="All case studies">
                                         {ARROW_CIRCLE_SVG}
@@ -123,22 +114,6 @@ export default function SectionCaseStudies() {
                                     </div>
                                 );
                             })}
-                        </div>
-
-                        <div className="row pt-100">
-                            <div className="col-12">
-                                <div
-                                    className="d-flex flex-wrap align-items-center justify-content-lg-between justify-content-center pb-30 gap-md-4 gap-2 at_fade_anim"
-                                    data-fade-from="bottom"
-                                    data-duration="2"
-                                >
-                                    {FOOTER_TAGS.map((tag) => (
-                                        <p key={tag} className="neutral-900 mb-0">
-                                            {tag}
-                                        </p>
-                                    ))}
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </section>
